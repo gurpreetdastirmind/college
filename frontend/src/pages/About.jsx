@@ -53,9 +53,9 @@ export default function About() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: 'Sh. Rajinder Singh', role: 'Chairman', msg: 'Our vision is to make quality education accessible to every student of Punjab.' },
-              { name: 'Smt. Harpreet Kaur', role: 'Secretary', msg: 'We are committed to holistic development and moral values.' },
-              { name: 'Dr. Gurpreet Singh', role: 'Principal', msg: 'I welcome all students to a journey of academic excellence and character building.' },
+              { name: 'S.Swarn Singh', role: 'Chairman', msg: 'Our vision is to make quality education accessible to every student of Punjab.' },
+              { name: 'S.Gurbachan Singh Pahwa', role: 'Secretary', msg: 'We are committed to holistic development and moral values.' },
+              { name: 'Dr. Kirandeep Kaur', role: 'Principal', msg: 'I welcome all students to a journey of academic excellence and character building.' },
             ].map((p, i) => (
               <div key={i} className="bg-white p-6 rounded-lg shadow text-center">
                 <div className="w-24 h-24 bg-primary rounded-full mx-auto mb-4 flex items-center justify-center text-white text-3xl font-bold">

@@ -18,7 +18,7 @@ const DEFAULT_CATEGORIES = [
 export default function ManageGallery() {
   const [items, setItems] = useState([]);
   const [showForm, setShowForm] = useState(false);
-  const [editing, setEditing] = useState(null);          // ← NEW
+  const [editing, setEditing] = useState(null);
   const [imageMode, setImageMode] = useState('file');
   const [categoryMode, setCategoryMode] = useState('select');
   const [preview, setPreview] = useState(null);
@@ -50,18 +50,16 @@ export default function ManageGallery() {
   // ---------- SUBMIT (create OR update) ----------
   const onSubmit = async (formData) => {
     const fd = new FormData();
-    fd.append('title', formData.title);
 
+    // ✅ Title optional
+    fd.append('title', formData.title?.trim() || '');
+
+    // ✅ Category optional
     const finalCategory =
       categoryMode === 'new' ? formData.new_category?.trim() : formData.category;
+    fd.append('category', finalCategory || '');
 
-    if (!finalCategory) {
-      toast.error('Please select or enter a category');
-      return;
-    }
-    fd.append('category', finalCategory);
-
-    if (categoryMode === 'new' && !allCategories.includes(finalCategory)) {
+    if (categoryMode === 'new' && finalCategory && !allCategories.includes(finalCategory)) {
       setCustomCats((prev) => [...prev, finalCategory]);
     }
 
@@ -127,18 +125,16 @@ export default function ManageGallery() {
     setShowForm(true);
     setPreview(item.image_url || null);
 
-    // Determine image mode based on stored value
     const isRemote =
       item.image_url?.startsWith('http') ||
       item.image_url?.startsWith('data:');
     setImageMode(isRemote ? 'url' : 'file');
 
-    // Category mode — if it's in dropdown, use select; else new
-    if (allCategories.includes(item.category)) {
+    if (item.category && allCategories.includes(item.category)) {
       setCategoryMode('select');
       reset({
-        title: item.title,
-        category: item.category,
+        title: item.title || '',
+        category: item.category || '',
         new_category: '',
         image: null,
         image_url: isRemote ? item.image_url : '',
@@ -146,9 +142,9 @@ export default function ManageGallery() {
     } else {
       setCategoryMode('new');
       reset({
-        title: item.title,
+        title: item.title || '',
         category: '',
-        new_category: item.category,
+        new_category: item.category || '',
         image: null,
         image_url: isRemote ? item.image_url : '',
       });
@@ -204,17 +200,19 @@ export default function ManageGallery() {
             {editing ? '✏️ Edit Image' : '➕ Upload New Image'}
           </h2>
 
-          {/* Title */}
+          {/* Title — OPTIONAL */}
           <input
-            {...register('title', { required: true })}
-            placeholder="Image Title"
+            {...register('title')}
+            placeholder="Image Title (optional)"
             className="w-full border rounded-lg px-4 py-2"
           />
 
-          {/* Category */}
+          {/* Category — OPTIONAL */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="block text-sm font-medium">Category</label>
+              <label className="block text-sm font-medium">
+                Category <span className="text-xs text-gray-400">(optional)</span>
+              </label>
               <button
                 type="button"
                 onClick={() => {
@@ -238,10 +236,10 @@ export default function ManageGallery() {
 
             {categoryMode === 'select' ? (
               <select
-                {...register('category', { required: categoryMode === 'select' })}
+                {...register('category')}
                 className="w-full border rounded-lg px-4 py-2"
               >
-                <option value="">-- Select Category --</option>
+                <option value="">-- Select Category (optional) --</option>
                 {allCategories.map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -250,7 +248,7 @@ export default function ManageGallery() {
               </select>
             ) : (
               <input
-                {...register('new_category', { required: categoryMode === 'new' })}
+                {...register('new_category')}
                 placeholder="Type new category"
                 className="w-full border rounded-lg px-4 py-2"
               />
@@ -354,7 +352,7 @@ export default function ManageGallery() {
                 {img ? (
                   <img
                     src={img}
-                    alt={g.title}
+                    alt={g.title || 'Gallery image'}
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       e.target.onerror = null;
@@ -369,8 +367,8 @@ export default function ManageGallery() {
                 )}
               </div>
               <div className="p-3">
-                <p className="text-sm font-semibold truncate">{g.title}</p>
-                <p className="text-xs text-gray-500">{g.category}</p>
+                {g.title && <p className="text-sm font-semibold truncate">{g.title}</p>}
+                {g.category && <p className="text-xs text-gray-500">{g.category}</p>}
               </div>
 
               {/* Action buttons */}

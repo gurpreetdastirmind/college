@@ -15,7 +15,7 @@ export const getGallery = async (req, res) => {
 // @route   POST /api/gallery
 export const createGallery = async (req, res) => {
   try {
-    const { title, category, image_url: bodyUrl } = req.body;
+    const { title = '', category = '', image_url: bodyUrl } = req.body;
 
     let image_url = null;
     if (req.file) {
@@ -42,7 +42,7 @@ export const updateGallery = async (req, res) => {
     const item = await Gallery.findByPk(req.params.id);
     if (!item) return res.status(404).json({ message: 'Not found' });
 
-    const { title, category, image_url: bodyUrl } = req.body;
+    const { title = undefined, category = undefined, image_url: bodyUrl } = req.body;
     let image_url = item.image_url;
 
     // Prefer new upload > new URL > keep existing

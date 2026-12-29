@@ -31,6 +31,8 @@ import academicRoutes from './routes/academicRoutes.js';
 import prospectusRoutes from './routes/prospectusRoutes.js';
 import activityRoutes from './routes/activityRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import eventRoutes from './routes/eventRoutes.js';
+import topperRoutes from './routes/topperRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -102,6 +104,9 @@ app.use('/api/academics', academicRoutes);
 app.use('/api/prospectus', prospectusRoutes);
 app.use('/api/activities', activityRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/activities', activityRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/toppers', topperRoutes);
 
 // Multer error handler
 app.use(handleMulterError);

@@ -26,22 +26,33 @@ export default function ManageFaculty() {
   useEffect(() => { load(); }, []);
 
   const onSubmit = async (formData) => {
-    try {
-      if (editing) {
-        await api.put(`/faculty/${editing.id}`, formData);
-        toast.success('Updated');
-      } else {
-        await api.post('/faculty', formData);
-        toast.success('Added');
-      }
-      reset();
-      setShowForm(false);
-      setEditing(null);
-      load();
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Error');
+  try {
+    // Clean up payload: map qual -> qualification, convert empty strings to null
+    const payload = {
+      name: formData.name,
+      designation: formData.designation || null,
+      dept: formData.dept || null,
+      qualification: formData.qualification || formData.qual || null,
+      exp: formData.exp || null,
+      email: formData.email || null,
+    };
+
+    if (editing) {
+      await api.put(`/faculty/${editing.id}`, payload);
+      toast.success('Updated');
+    } else {
+      await api.post('/faculty', payload);
+      toast.success('Added');
     }
-  };
+    reset();
+    setShowForm(false);
+    setEditing(null);
+    load();
+  } catch (err) {
+    console.error('Faculty save error:', err.response?.data);
+    toast.error(err.response?.data?.message || 'Error saving faculty');
+  }
+};
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this faculty member?')) return;
@@ -73,12 +84,12 @@ export default function ManageFaculty() {
       {showForm && (
         <form onSubmit={handleSubmit(onSubmit)} className="bg-white p-6 rounded-xl shadow-md mb-6 space-y-4">
           <div className="grid md:grid-cols-2 gap-4">
-            <input {...register('name', { required: true })} placeholder="Full Name" className="border rounded-lg px-4 py-2" />
-            <input {...register('designation', { required: true })} placeholder="Designation" className="border rounded-lg px-4 py-2" />
-            <input {...register('dept', { required: true })} placeholder="Department" className="border rounded-lg px-4 py-2" />
-            <input {...register('qual', { required: true })} placeholder="Qualification" className="border rounded-lg px-4 py-2" />
-            <input {...register('exp', { required: true })} placeholder="Experience (e.g., 10 Years)" className="border rounded-lg px-4 py-2" />
-            <input {...register('email', { required: true })} type="email" placeholder="Email" className="border rounded-lg px-4 py-2" />
+            <input {...register('name', { required: 'Full Name is required' })} placeholder="Full Name *" className="border rounded-lg px-4 py-2" />
+            <input {...register('designation')} placeholder="Designation" className="border rounded-lg px-4 py-2" />
+            <input {...register('dept')} placeholder="Department" className="border rounded-lg px-4 py-2" />
+            <input {...register('qualification')} placeholder="Qualification" className="border rounded-lg px-4 py-2" />
+            <input {...register('exp')} placeholder="Experience (e.g., 10 Years)" className="border rounded-lg px-4 py-2" />
+            <input {...register('email')} placeholder="Email" className="border rounded-lg px-4 py-2" />
           </div>
           <button className="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold">
             {editing ? 'Update' : 'Save'}

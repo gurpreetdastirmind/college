@@ -49,6 +49,7 @@ import ProgrammeOutcomes from './pages/ProgrammeOutcomes';
 import ManageAcademics from './pages/admin/ManageAcademics';
 import ManageCommittee from './pages/admin/ManageCommittee';
 import Prospectus from './pages/Prospectus';
+import Toppers from './pages/Toppers';
 
 // Admin
 import AdminLayout from './pages/admin/AdminLayout';
@@ -63,6 +64,10 @@ import ManageGallery from './pages/admin/ManageGallery';
 import ManageHeroSlides from './pages/admin/ManageHeroSlides';
 import ManageProspectus from './pages/admin/ManageProspectus';
 import ManageActivities from './pages/admin/ManageActivities';
+import ManageEvents from './pages/admin/ManageEvents';
+import ManageToppers from './pages/admin/ManageToppers';
+
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -92,6 +97,8 @@ export default function App() {
              <Route path="committee" element={<ManageCommittee />} />
              <Route path="prospectus" element={<ManageProspectus />} />
              <Route path="activities" element={<ManageActivities />} />
+             <Route path="events" element={<ManageEvents />} />
+             <Route path="toppers" element={<ManageToppers />} />
           </Route>
 
           {/* PUBLIC ROUTES (with Navbar/Footer) */}
@@ -141,6 +148,7 @@ export default function App() {
                     <Route path="/about/contacts" element={<AboutContacts />} />
 
                     <Route path="academics/prospectus" element={<Prospectus />} />
+                    <Route path="/toppers" element={<Toppers />} />
                   </Routes>
                 </main>
                 <Footer />

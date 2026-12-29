@@ -1,14 +1,27 @@
+import { useEffect, useState } from 'react';
 import FacultyCard from '../components/FacultyCard';
+import api from '../services/api';
 
 export default function Faculty() {
-  const teachers = [
-    { name: 'Dr. Gurpreet Singh', designation: 'Principal', dept: 'Education', qual: 'M.Ed, Ph.D.', exp: '20 Years', email: 'principal@college.ac.in' },
-    { name: 'Dr. Harpreet Kaur', designation: 'HOD', dept: 'Arts', qual: 'M.A., Ph.D.', exp: '15 Years', email: 'harpreet@college.ac.in' },
-    { name: 'Prof. Rajesh Kumar', designation: 'Assistant Professor', dept: 'Commerce', qual: 'M.Com, NET', exp: '10 Years', email: 'rajesh@college.ac.in' },
-    { name: 'Prof. Simran Kaur', designation: 'Assistant Professor', dept: 'Computer', qual: 'MCA, NET', exp: '8 Years', email: 'simran@college.ac.in' },
-    { name: 'Dr. Amandeep Singh', designation: 'HOD', dept: 'Science', qual: 'M.Sc., Ph.D.', exp: '12 Years', email: 'amandeep@college.ac.in' },
-    { name: 'Prof. Manpreet Kaur', designation: 'Assistant Professor', dept: 'Education', qual: 'M.Ed, NET', exp: '6 Years', email: 'manpreet@college.ac.in' },
-  ];
+  const [teachers, setTeachers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchFaculty = async () => {
+      try {
+        const { data } = await api.get('/faculty');
+        setTeachers(data.faculty || []);
+      } catch (err) {
+        console.error('Failed to load faculty:', err);
+        setError('Failed to load faculty members.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFaculty();
+  }, []);
 
   return (
     <div>
@@ -19,10 +32,26 @@ export default function Faculty() {
         </div>
       </section>
 
-      <div className="container-custom py-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {teachers.map((t, i) => (
-          <FacultyCard key={i} teacher={t} />
-        ))}
+      <div className="container-custom py-12">
+        {loading && (
+          <p className="text-center text-gray-500">Loading faculty...</p>
+        )}
+
+        {error && (
+          <p className="text-center text-red-500">{error}</p>
+        )}
+
+        {!loading && !error && teachers.length === 0 && (
+          <p className="text-center text-gray-500">No faculty members found.</p>
+        )}
+
+        {!loading && !error && teachers.length > 0 && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {teachers.map((t) => (
+              <FacultyCard key={t.id} teacher={t} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

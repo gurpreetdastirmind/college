@@ -3,7 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import {
   FaTachometerAlt, FaBook, FaBullhorn, FaUserGraduate,
   FaChalkboardTeacher, FaClipboardList, FaImages, FaSignOutAlt, FaHome,FaSlidersH,FaGraduationCap,FaUsers,FaFileAlt,
-   FaRunning,
+   FaRunning, FaCalendarAlt 
 } from 'react-icons/fa';
 
 export default function AdminLayout() {
@@ -28,6 +28,8 @@ export default function AdminLayout() {
      { to: '/admin/committee', label: 'Committee', icon: <FaUsers /> },
      { to: '/admin/prospectus', label: 'Prospectus', icon: <FaFileAlt /> },
      { to: '/admin/activities', label: 'Campus Life', icon: <FaRunning /> },
+     { to: '/admin/events', label: 'Events', icon: <FaCalendarAlt /> },
+     { to: '/admin/toppers', label: 'University Toppers', icon: <FaGraduationCap /> },
 
   ];
 

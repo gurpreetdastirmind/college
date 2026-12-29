@@ -112,9 +112,9 @@ export default function Gallery() {
                   {/* Hover overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
                     <div>
-                      <p className="text-white text-sm font-semibold truncate">
-                        {img.title}
-                      </p>
+                      {img.title && (
+                        <p className="text-white text-sm font-semibold truncate">{img.title}</p>
+                      )}
                       {img.category && (
                         <p className="text-white/80 text-xs">{img.category}</p>
                       )}

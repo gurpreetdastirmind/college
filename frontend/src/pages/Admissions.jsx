@@ -92,6 +92,79 @@ export default function Admissions() {
             ))}
           </div>
         )}
+
+        {/* Important Guidelines & Aid To Students */}
+        <div className="mt-12 space-y-8">
+          <div className="bg-white p-6 rounded-lg shadow">
+            <h2 className="text-2xl font-bold text-primary mb-4">Important Guidelines</h2>
+            <ol className="list-decimal pl-5 space-y-3 text-gray-700">
+              <li>Students shall be admitted as per seats available.</li>
+              <li>
+                At the time of admission, the following documents are to be submitted in the office:
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                  <li>Admission form duly filled in and signed.</li>
+                  <li>Three passport size coloured photographs of the student.</li>
+                  <li>Birth Certificate issued by the Municipal Corporation/Matric Certificate.</li>
+                  <li>Photo copy of Detailed marks of previous class passed.</li>
+                  <li>Attested copy of registration card.</li>
+                  <li>Character Certificate from Head of the Institution, last attended.</li>
+                  <li>
+                    A student belonging to Scheduled Caste/Backward class is required to attach Punjab Domicile
+                    certificate and declaration of the caste with the admission form.
+                  </li>
+                  <li>
+                    A student from other than Punjab School Education Board is required to submit the following
+                    additional documents at the time of admission:
+                    <ul className="list-disc pl-5 mt-1">
+                      <li>Migration Certificate</li>
+                      <li>Original detailed marks certificate issued by the university or the board as the case may be.</li>
+                      <li>Eligibility certificate from the Education Board in which appeared.</li>
+                      <li>Proof of having passed the previous examination with English as one of the subjects.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+            <p className="mt-4 font-bold text-red-600">NOTE: Carry all original documents for verification.</p>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow">
+            <h2 className="text-2xl font-bold text-primary mb-4">Aid To Students</h2>
+            <ul className="list-disc pl-5 space-y-2 text-gray-700">
+              <li>Govt. Scholarships for scheduled caste/ scheduled tribes.</li>
+              <li>Scholarship/ Financial help from various organisations for needy and deserving students.</li>
+              <li>
+                Various incentives are given to outstanding sports students viz stipends from state government, free
+                coaching by experts, free sports kit to national achievers, medal certificates and cash prizes.
+              </li>
+              <li>Roll of honour for outstanding achievements in sports, Community service and extra curricular activities.</li>
+              <li>Merit Prizes on the basis of college and university examination.</li>
+              <li>
+                Free Remedial classes are organized for the benefit of slow learners and special attention is also given
+                to advance learners for promoting their excellence in various subjects.
+              </li>
+              <li>
+                Help line cell is there to provide counselling to students who fall prey to the stress and strain of
+                academic burden or personal problems.
+              </li>
+              <li>
+                Grievance redressal cell takes care of the grievances of the students in order to create congenial
+                academic environment.
+              </li>
+              <li>Various committees are there in college to protect the interest of the students.</li>
+              <li>To explore the hidden talent of the students various clubs and societies remain operative throughout the year.</li>
+              <li>Free seminars are organized for the students for enhancing their professional skills.</li>
+              <li>Student Welfare Scheme.</li>
+            </ul>
+          </div>
+
+          <div className="bg-accent/10 border border-accent p-6 rounded-lg text-center">
+            <h3 className="text-xl font-bold text-primary mb-3">Student Welfare Initiatives</h3>
+            <p className="font-semibold text-gray-800">
+              WI-FI LABS &nbsp;|&nbsp; SCHOLARSHIPS &nbsp;|&nbsp; BOOK BANK FACILITY &nbsp;|&nbsp; ASSISTANCE IN PLACEMENT &nbsp;|&nbsp; GUIDANCE FOR COMPETITIVE EXAMS
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

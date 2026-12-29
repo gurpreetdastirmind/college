@@ -1,3 +1,4 @@
+// pages/CodeOfConduct.jsx
 export default function CodeOfConduct() {
   const sections = [
     {
@@ -31,6 +32,19 @@ export default function CodeOfConduct() {
     },
   ];
 
+  const collegeRules = [
+    'Any student found guilty of ragging would be suspended from the college.',
+    'As the college authorities issue identity card at the commencement of the session, every student is required to carry her respective identity card during her stay in college campus.',
+    'Leave for absence from the college should be applied personally by a student on the prescribed form available in the college office. In case of illness the application should be supported by medical certificate. Absentees shall be reported daily.',
+    'Students can change their subject within 15 days from the commencement of classes on the Prescribed performa available from the office.',
+    'A student who loses, defaces or damages college library books shall have to pay the full cost.',
+    'Every student must attend 75% of lectures delivered both in theory and practicals. Otherwise she will be detained from appearing in the university examinations.',
+    'No student will be allowed to leave the college before the 7th period without the permission of Principal/Tutor.',
+    'In case of change Address/Tel. No., students should inform the college office immediately.',
+    'Use of mobile phones are strictly prohibited in college campus and shall be confiscated from students.',
+    'Students are not allowed to bring any valuable article to the college campus.',
+  ];
+
   return (
     <div>
       <section className="bg-primary text-white py-16">
@@ -51,6 +65,20 @@ export default function CodeOfConduct() {
             </ul>
           </div>
         ))}
+
+        {/* College Rules from Prospectus */}
+        <div className="bg-white p-6 rounded-lg shadow border-t-4 border-accent">
+          <h2 className="text-2xl font-bold text-primary mb-3">College Rules</h2>
+          <p className="text-gray-700 mb-4 italic">
+            As said by scholars and achievers that discipline is the key to success. Here in Master Tara Singh Memorial
+            College for Women we also feel the same. Following are some rules which each and every student has to adhere:
+          </p>
+          <ul className="space-y-2 text-gray-700 list-disc list-inside">
+            {collegeRules.map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

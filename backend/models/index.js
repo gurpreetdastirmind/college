@@ -16,6 +16,9 @@ import AcademicResource from './AcademicResource.js';
 import CommitteeMember from './CommitteeMember.js';
 import Prospectus from './Prospectus.js';
 import Activity from './Activity.js'; 
+import Event from './Event.js';
+import Topper from './Topper.js';
+
 
 // Associations
 Admission.belongsTo(Course, { foreignKey: 'course_id', as: 'course' });
@@ -46,4 +49,6 @@ export {
   AcademicResource,
   Prospectus,
   Activity, 
+  Event,
+   Topper ,
 };

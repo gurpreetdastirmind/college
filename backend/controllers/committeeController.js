@@ -2,6 +2,22 @@ import { CommitteeMember } from '../models/index.js';
 import fs from 'fs';
 import path from 'path';
 
+// Retry wrapper for transient SQLITE_BUSY errors
+const withRetry = async (fn, retries = 5, delayMs = 100) => {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      const isBusy =
+        err?.parent?.code === 'SQLITE_BUSY' ||
+        err?.original?.code === 'SQLITE_BUSY' ||
+        err?.name === 'SequelizeTimeoutError';
+      if (!isBusy || i === retries - 1) throw err;
+      await new Promise((r) => setTimeout(r, delayMs * (i + 1)));
+    }
+  }
+};
+
 // @desc    Get active committee members (Public site)
 // @route   GET /api/committees
 export const getCommittees = async (req, res) => {
@@ -42,13 +58,15 @@ export const createCommittee = async (req, res) => {
       image_url = `/uploads/images/${req.file.filename}`;
     }
 
-    const c = await CommitteeMember.create({
-      name,
-      role,
-      image_url,
-      order: order || 0,
-      is_active: is_active === 'true' || is_active === true,
-    });
+    const c = await withRetry(() =>
+      CommitteeMember.create({
+        name,
+        role,
+        image_url,
+        order: order || 0,
+        is_active: is_active === 'true' || is_active === true,
+      })
+    );
 
     res.status(201).json({ committee: c });
   } catch (err) {

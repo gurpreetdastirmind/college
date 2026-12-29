@@ -7,32 +7,109 @@ import StatsCounter from '../components/StatsCounter';
 import CourseCard from '../components/CourseCard';
 import api from '../services/api';
 
-import aboutimg from '../image/01.jpg'
-import aboutimg1 from '../image/images.jpg'
+import aboutimg from '../image/01.jpg';
+import aboutimg1 from '../image/images.jpg';
 import {
   FaGraduationCap, FaBook, FaFlask, FaLaptop, FaFutbol,
-  FaBus, FaHome, FaUserTie, FaAward, FaBullhorn, FaCalendarAlt,
+  FaBus, FaAward, FaBullhorn, FaCalendarAlt,
   FaQuoteLeft, FaArrowRight, FaUniversity,
 } from 'react-icons/fa';
 
-import tcsLogo from '../image/tcs.webp'
-import infosysLogo from '../image/infosys.png'
-import wiproLogo from '../image/wipro.jpg'
+import tcsLogo from '../image/tcs.webp';
+import infosysLogo from '../image/infosys.png';
+import wiproLogo from '../image/wipro.jpg';
 import principalImg from '../image/primsg.png';
-import HCLImg from '../image/HCL.png'
-import CapgeniLogo from '../image/capgeni.png'
-import accentureLogo from '../image/accenture-Logo.png'
+import HCLImg from '../image/HCL.png';
+import CapgeniLogo from '../image/capgeni.png';
+import accentureLogo from '../image/accenture-Logo.png';
+
+const BACKEND_BASE =
+  import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+
+const FALLBACK_GALLERY = [
+  { id: 'f1', image_url: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600', title: 'Campus Life' },
+  { id: 'f2', image_url: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600', title: 'Campus Life' },
+  { id: 'f3', image_url: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600', title: 'Campus Life' },
+  { id: 'f4', image_url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600', title: 'Campus Life' },
+  { id: 'f5', image_url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600', title: 'Campus Life' },
+  { id: 'f6', image_url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600', title: 'Campus Life' },
+];
 
 export default function Home() {
   const [courses, setCourses] = useState([]);
   const [notices, setNotices] = useState([]);
+  const [events, setEvents] = useState([]);
   const [gallery, setGallery] = useState([]);
 
   useEffect(() => {
-    api.get('/courses').then(({ data }) => setCourses((data.courses || data).slice(0, 4))).catch(() => { });
-    api.get('/notifications').then(({ data }) => setNotices((data.notifications || data).slice(0, 4))).catch(() => { });
-    api.get('/gallery').then(({ data }) => setGallery((data.gallery || data).slice(0, 6))).catch(() => { });
+    api.get('/courses')
+      .then(({ data }) => setCourses((data.courses || data).slice(0, 4)))
+      .catch(() => {});
+
+    // Notices = non-event notifications; Events = category === 'event'
+    api.get('/notifications')
+      .then(({ data }) => {
+        const list = data.notifications || data || [];
+        const nonEvents = list.filter((n) => n.category !== 'event');
+        setNotices((nonEvents.length ? nonEvents : list).slice(0, 4));
+        const eventList = list.filter((n) => n.category === 'event');
+        if (eventList.length) {
+          setEvents(eventList.slice(0, 4));
+        }
+      })
+      .catch(() => {});
+
+    // Gallery — filter out records with empty/broken image_url
+    api.get('/gallery')
+      .then(({ data }) => {
+        const list = data.gallery || data || [];
+        const valid = list.filter((g) => {
+          const url = g.image_url || g.image || g.url || '';
+          return typeof url === 'string' && url.trim() !== '';
+        });
+        setGallery(valid.slice(0, 6));
+      })
+      .catch(() => {});
+
+    // Dedicated events endpoint
+    api.get('/events')
+      .then(({ data }) => {
+        const list = data.events || [];
+        if (list.length) setEvents(list.slice(0, 4));
+      })
+      .catch(() => {});
+
+    // Activities fallback
+    api.get('/activities')
+      .then(({ data }) => {
+        const list = data.activities || data.events || data || [];
+        setEvents((prev) =>
+          prev.length ? prev : Array.isArray(list) ? list.slice(0, 4) : []
+        );
+      })
+      .catch(() => {});
   }, []);
+
+  const formatEventDate = (rawDate) => {
+    if (!rawDate) return { date: '--', month: '---' };
+    const d = new Date(rawDate);
+    if (isNaN(d.getTime())) return { date: '--', month: '---' };
+    return {
+      date: d.toLocaleDateString('en-GB', { day: '2-digit' }),
+      month: d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase(),
+    };
+  };
+
+  const fallbackEvents = [
+    { id: 'f1', title: 'National Seminar on Modern Pedagogy', venue: 'Main Auditorium', date: '2026-10-15' },
+    { id: 'f2', title: 'Annual Sports Meet 2026', venue: 'College Ground', date: '2026-10-22' },
+    { id: 'f3', title: 'Inter-College Youth Festival', venue: 'Campus-wide', date: '2026-11-05' },
+    { id: 'f4', title: 'Annual Convocation 2026', venue: 'Convention Hall', date: '2026-11-18' },
+  ];
+
+  const displayEvents = events.length ? events : fallbackEvents;
+
+  const galleryItems = gallery.length ? gallery : FALLBACK_GALLERY;
 
   return (
     <div className="bg-gray-50">
@@ -159,8 +236,6 @@ export default function Home() {
               { icon: <FaFlask />, title: 'Science Labs', color: 'from-green-500 to-green-700' },
               { icon: <FaFutbol />, title: 'Sports', color: 'from-orange-500 to-orange-700' },
               { icon: <FaBus />, title: 'Transport', color: 'from-yellow-500 to-yellow-700' },
-              // { icon: <FaHome />, title: 'Hostel', color: 'from-pink-500 to-pink-700' },
-              // { icon: <FaBullhorn />, title: 'Auditorium', color: 'from-red-500 to-red-700' },
               { icon: <FaAward />, title: 'Scholarships', color: 'from-teal-500 to-teal-700' },
             ].map((f, i) => (
               <div key={i} className={`bg-gradient-to-br ${f.color} text-white p-6 rounded-xl text-center hover:scale-105 transition-transform cursor-pointer`}>
@@ -236,29 +311,29 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Events */}
+            {/* Upcoming Events */}
             <div className="bg-white rounded-xl shadow-md p-6">
               <h3 className="font-bold text-primary text-lg mb-4 flex items-center gap-2">
                 <FaCalendarAlt className="text-accent" /> Upcoming Events
               </h3>
               <ul className="space-y-4">
-                {[
-                  { date: '15', month: 'OCT', title: 'National Seminar on Modern Pedagogy', venue: 'Main Auditorium' },
-                  { date: '22', month: 'OCT', title: 'Annual Sports Meet 2026', venue: 'College Ground' },
-                  { date: '05', month: 'NOV', title: 'Inter-College Youth Festival', venue: 'Campus-wide' },
-                  { date: '18', month: 'NOV', title: 'Annual Convocation 2026', venue: 'Convention Hall' },
-                ].map((e, i) => (
-                  <li key={i} className="flex gap-4 border-b border-gray-100 pb-3 last:border-0">
-                    <div className="bg-primary text-white text-center rounded-lg w-14 h-14 flex-shrink-0 flex flex-col items-center justify-center">
-                      <span className="text-lg font-bold leading-none">{e.date}</span>
-                      <span className="text-[10px] tracking-wider">{e.month}</span>
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">{e.title}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">📍 {e.venue}</p>
-                    </div>
-                  </li>
-                ))}
+                {displayEvents.map((e, i) => {
+                  const rawDate = e.publish_date || e.event_date || e.date || e.activity_date || e.createdAt;
+                  const { date, month } = formatEventDate(rawDate);
+                  const venue = e.venue || e.location || e.place || 'Campus';
+                  return (
+                    <li key={e.id || i} className="flex gap-4 border-b border-gray-100 pb-3 last:border-0">
+                      <div className="bg-primary text-white text-center rounded-lg w-14 h-14 flex-shrink-0 flex flex-col items-center justify-center">
+                        <span className="text-lg font-bold leading-none">{date}</span>
+                        <span className="text-[10px] tracking-wider">{month}</span>
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-gray-800">{e.title || e.name}</p>
+                        <p className="text-xs text-gray-500 mt-0.5">📍 {venue}</p>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
               <Link to="/news" className="inline-block mt-4 text-primary font-semibold text-sm hover:text-accent">
                 View All Events →
@@ -268,7 +343,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= PHOTO GALLERY ================= */}
+      {/* ================= PHOTO GALLERY (Campus Life) ================= */}
       <section className="py-20 bg-white">
         <div className="container-custom">
           <div className="text-center mb-14">
@@ -279,24 +354,34 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {(gallery.length ? gallery : Array.from({ length: 6 }).map((_, i) => ({
-              id: i,
-              image_url: `https://images.unsplash.com/photo-${['1523050854058-8df90110c9f1', '1522202176988-66273c2fd55f', '1541339907198-e08756dedf3f',
-                  '1517486808906-6ca8b3f04846', '1531482615713-2afd69097998', '1523580494863-6f3031224c94'][i]
-                }?w=600`,
-              title: 'Campus Life',
-            }))).map((g) => (
-              <div key={g.id} className="relative group overflow-hidden rounded-xl shadow-md aspect-video">
-                <img
-                  src={g.image_url}
-                  alt={g.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
-                  <p className="text-white text-sm font-semibold">{g.title}</p>
+            {galleryItems.map((g, idx) => {
+              const raw = g.image_url || g.image || g.url || '';
+              const src = raw.startsWith('http')
+                ? raw
+                : raw.startsWith('/')
+                  ? `${BACKEND_BASE}${raw}`
+                  : raw || FALLBACK_GALLERY[idx % FALLBACK_GALLERY.length].image_url;
+
+              return (
+                <div
+                  key={g.id || idx}
+                  className="relative group overflow-hidden rounded-xl shadow-md aspect-video bg-gray-100"
+                >
+                  <img
+                    src={src}
+                    alt={g.title || 'Campus Life'}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = FALLBACK_GALLERY[idx % FALLBACK_GALLERY.length].image_url;
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                    <p className="text-white text-sm font-semibold">{g.title || 'Campus Life'}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <div className="text-center mt-10">
             <Link to="/gallery" className="inline-block bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-lg font-semibold transition">
@@ -306,7 +391,7 @@ export default function Home() {
         </div>
       </section>
 
-            {/* ================= PLACEMENTS / RECRUITERS ================= */}
+      {/* ================= PLACEMENTS / RECRUITERS ================= */}
       <section className="py-20 bg-gray-50">
         <div className="container-custom">
           <div className="text-center mb-14">
@@ -317,20 +402,19 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-6 items-center">
-            {/* We changed this from a simple array of strings to an array of objects */}
             {[
               { name: 'TCS', logo: tcsLogo },
-              { name: 'Infosys', logo: infosysLogo }, // Add logos for these later if you have them
+              { name: 'Infosys', logo: infosysLogo },
               { name: 'Wipro', logo: wiproLogo },
               { name: 'HCL', logo: HCLImg },
               { name: 'Capgemini', logo: CapgeniLogo },
-              { name: 'Accenture', logo: accentureLogo }
+              { name: 'Accenture', logo: accentureLogo },
             ].map((c) => (
               <div key={c.name} className="bg-white rounded-lg shadow-sm p-4 text-center hover:shadow-md transition flex items-center justify-center h-24">
                 {c.logo ? (
-                  <img 
-                    src={c.logo} 
-                    alt={`${c.name} logo`} 
+                  <img
+                    src={c.logo}
+                    alt={`${c.name} logo`}
                     className="max-h-12 max-w-full object-contain"
                   />
                 ) : (

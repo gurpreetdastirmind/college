@@ -12,7 +12,6 @@ import {
 } from 'react-icons/fa';
 import logoImg from '../image/mtsm.png';
 
-// Custom Phone Logo Component (mimics the 3D handset in your second image)
 const PhoneLogo = ({ className = "" }) => (
   <svg 
     viewBox="0 0 24 24" 
@@ -37,7 +36,6 @@ export default function Navbar() {
   const closeTimer = useRef(null);
   const academicsTimer = useRef(null);
 
-  // Close dropdowns on outside click
   useEffect(() => {
     const handler = (e) => {
       if (aboutRef.current && !aboutRef.current.contains(e.target)) {
@@ -61,39 +59,32 @@ export default function Navbar() {
     { to: '/about/contacts', label: 'Contacts' },
   ];
 
-  // ============================================
-  // ACADEMICS dropdown — with nested submenus
-  // ============================================
+  // ACADEMICS dropdown — with Scholarship submenu added
   const academicsLinks = [
-    { to: '/academics/programmes', label: 'Programmes Offered' },
-    {
-      label: 'Programme Outcomes',
-      children: [
-        { to: '/academics/outcomes/ba', label: 'B.A.' },
-        { to: '/academics/outcomes/bcom', label: 'B.Com' },
-        { to: '/academics/outcomes/bsc', label: 'B.Sc' },
-        { to: '/academics/outcomes/ma', label: 'M.A.' },
-        { to: '/academics/outcomes/mcom', label: 'M.Com' },
-      ],
-    },
+    { to: '/courses', label: 'Programmes Offered' },
     { to: '/faculty', label: 'Faculty' },
     { to: '/academics/calendar', label: 'Academic Calendar' },
     { to: '/academics/time-table', label: 'Time Table' },
-    { to: '/academics/syllabus', label: 'Syllabus' },
-    {to:'/academics/prospectus',label:'Prospectus'},
+    { to: 'https://puchd.ac.in/syllabus.php', label: 'Syllabus' },
+    { to: '/academics/prospectus', label: 'Prospectus' },
+    {
+      label: 'Scholarships',
+      children: [
+        { to: '/scholarships#sc-st-bc', label: 'SC/ST/BC Students' },
+        { to: '/scholarships#dean-council', label: 'Dean College Development Council' },
+        { to: '/scholarships#minority', label: 'Minority Scheme' },
+        { to: '/scholarships#other', label: 'Other Scholarships' },
+      ],
+    },
     {
       label: 'Examination',
       children: [
-        { to: '/academics/examination/datesheet', label: 'Date Sheet' },
-        { to: '/academics/examination/schedule', label: 'Exam Schedule' },
-        { to: '/academics/examination/guidelines', label: 'Guidelines' },
+        { to: 'https://results.puexam.in/', label: 'Date Sheet' },
       ],
     },
     { href: 'https://results.puexam.in/', label: 'Results', external: true },
-    { to: '/academics/e-content', label: 'e-Content' },
   ];
 
-  // `dropdownOnly: true` = no route, just opens dropdown on hover/click
   const links = [
     { to: '/', label: 'Home', icon: <FaHome /> },
     { to: '/about', label: 'About Us', dropdown: 'about', dropdownOnly: true },
@@ -101,6 +92,7 @@ export default function Navbar() {
     { to: '/courses', label: 'Courses' },
     { to: '/admissions', label: 'Admissions' },
     { to: '/faculty', label: 'Faculty' },
+    { to: '/toppers', label: 'Toppers' },
     { to: '/facilities', label: 'Facilities' },
     { to: '/placements', label: 'Placements' },
     { to: '/contact', label: 'Contact' },
@@ -112,7 +104,6 @@ export default function Navbar() {
     { href: 'https://wa.me/919988233666', icon: <FaWhatsapp />, label: 'WhatsApp', color: 'hover:bg-green-600' },
   ];
 
-  // Desktop dropdown handlers
   const handleAboutEnter = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setAboutOpen(true);
@@ -129,7 +120,6 @@ export default function Navbar() {
     academicsTimer.current = setTimeout(() => setAcademicsOpen(false), 200);
   };
 
-  // Toggle handler used by the dropdown-only button (mobile)
   const toggleMobile = (which) => {
     if (which === 'about') setMobileAboutOpen(!mobileAboutOpen);
     if (which === 'academics') setMobileAcademicsOpen(!mobileAcademicsOpen);
@@ -141,7 +131,6 @@ export default function Navbar() {
       <div className="bg-primary text-white text-xs sm:text-sm py-2">
         <div className="container-custom flex justify-between items-center flex-wrap gap-2">
           <div className="flex gap-4 sm:gap-6 flex-wrap">
-            {/* REPLACED FaPhone WITH PhoneLogo HERE */}
             <span className="flex items-center gap-2">
               <PhoneLogo className="w-5 h-5 text-white" />
               +91 99882 33666
@@ -149,7 +138,7 @@ export default function Navbar() {
             <span className="flex items-center gap-2"><FaEnvelope /> mtsmcldh@gmail.com</span>
           </div>
           <div className="flex gap-4 sm:gap-5">
-            <Link to="/scholarships" className="hover:text-accent transition">Scholarships</Link>
+            <Link to="/scholarships" className="hover:text-accent transition font-semibold">Scholarships</Link>
             <Link to="/downloads" className="hover:text-accent transition">Downloads</Link>
             <Link to="/academics/prospectus" className="hover:text-accent transition">Prospectus</Link>
           </div>
@@ -215,7 +204,6 @@ export default function Navbar() {
               >
                 {link.dropdown ? (
                   <>
-                    {/* --- Dropdown trigger: button if dropdownOnly, NavLink otherwise --- */}
                     {link.dropdownOnly ? (
                       <button
                         type="button"
