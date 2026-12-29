@@ -21,11 +21,11 @@ import Topper from './Topper.js';
 
 
 // Associations
-Admission.belongsTo(Course, { foreignKey: 'course_id', as: 'course' });
-Course.hasMany(Admission, { foreignKey: 'course_id' });
+// Admission.belongsTo(Course, { foreignKey: 'course_id', as: 'course' });
+// Course.hasMany(Admission, { foreignKey: 'course_id' });
 
-Result.belongsTo(Course, { foreignKey: 'course_id', as: 'course' });
-Course.hasMany(Result, { foreignKey: 'course_id' });
+// Result.belongsTo(Course, { foreignKey: 'course_id', as: 'course' });
+// Course.hasMany(Result, { foreignKey: 'course_id' });
 
 // Department.hasMany(Faculty, { foreignKey: 'dept_id' });
 // Faculty.belongsTo(Department, { foreignKey: 'dept_id' });
