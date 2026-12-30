@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FaFacebook, FaInstagram, FaYoutube, FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa';
+import { FaFacebook, FaInstagram, FaMapMarkerAlt, FaPhone, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
 import logoImg from '../image/mtsm.png';
 
 export default function Footer() {
@@ -9,7 +9,6 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* About */}
           <div>
-            {/* Logo + College Name */}
             <div className="flex items-center gap-3 mb-5">
               <img
                 src={logoImg}
@@ -25,9 +24,33 @@ export default function Footer() {
               education and holistic development of students in Punjab.
             </p>
             <div className="flex gap-4 text-xl">
-              <a href="https://www.facebook.com/MASTERTARASINGHCOLLEGEFORWOMEN/" className="hover:text-accent transition"><FaFacebook /></a>
-              <a href="https://www.instagram.com/mastertarasinghmemorialcollege/" className="hover:text-accent transition"><FaInstagram /></a>
-              <a href="#" className="hover:text-accent transition"><FaYoutube /></a>
+              <a
+                href="https://www.facebook.com/MASTERTARASINGHCOLLEGEFORWOMEN/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="hover:text-accent transition"
+              >
+                <FaFacebook />
+              </a>
+              <a
+                href="https://www.instagram.com/mastertarasinghmemorialcollege/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="hover:text-accent transition"
+              >
+                <FaInstagram />
+              </a>
+              <a
+                href="https://wa.me/919988233666"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="hover:text-accent transition"
+              >
+                <FaWhatsapp />
+              </a>
             </div>
           </div>
 
@@ -37,15 +60,16 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-gray-300">
               <li><Link to="/admissions" className="hover:text-accent transition">Admissions</Link></li>
               <li><Link to="/courses" className="hover:text-accent transition">Courses</Link></li>
+              <li><Link to="/scholarships" className="hover:text-accent transition">Scholarships</Link></li>
               <li><Link to="/disclosure" className="hover:text-accent transition">Mandatory Disclosure</Link></li>
               <li><Link to="/downloads" className="hover:text-accent transition">Downloads</Link></li>
               <li><Link to="/faq" className="hover:text-accent transition">FAQ</Link></li>
             </ul>
           </div>
 
-          {/* Punjab Portals */}
+          {/* Punjab / University Portals */}
           <div>
-            <h3 className="text-lg font-semibold mb-5">Punjab Portals</h3>
+            <h3 className="text-lg font-semibold mb-5">Punjab &amp; University Portals</h3>
             <ul className="space-y-3 text-sm text-gray-300">
               <li>
                 <a href="https://admission.punjab.gov.in" target="_blank" rel="noreferrer" className="hover:text-accent transition">
@@ -58,8 +82,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://gndu.ac.in" target="_blank" rel="noreferrer" className="hover:text-accent transition">
-                  GNDU Exams
+                <a href="https://results.puexam.in/" target="_blank" rel="noreferrer" className="hover:text-accent transition">
+                  PU Examinations
                 </a>
               </li>
               <li>
@@ -80,11 +104,17 @@ export default function Footer() {
               </li>
               <li className="flex gap-3">
                 <FaPhone className="mt-1 text-accent flex-shrink-0" />
-                <span>+91 99882-33666</span>
+                <a href="tel:+919988233666" className="hover:text-accent transition">+91 99882 33666</a>
               </li>
               <li className="flex gap-3">
                 <FaEnvelope className="mt-1 text-accent flex-shrink-0" />
-                <span>mtsmcldh@gmail.com</span>
+                <a href="mailto:mtsmcldh@gmail.com" className="hover:text-accent transition">mtsmcldh@gmail.com</a>
+              </li>
+              <li className="flex gap-3">
+                <FaWhatsapp className="mt-1 text-accent flex-shrink-0" />
+                <a href="https://wa.me/919988233666" target="_blank" rel="noreferrer" className="hover:text-accent transition">
+                  WhatsApp: +91 99882 33666
+                </a>
               </li>
             </ul>
           </div>
@@ -93,9 +123,8 @@ export default function Footer() {
 
       <div className="border-t border-blue-800 py-6">
         <div className="container-custom flex flex-col md:flex-row justify-between items-center text-sm text-gray-300 gap-3">
-          {/* Copyright + Astirmind Credit */}
           <p className="text-center md:text-left">
-            © 2026 Master Tara Singh Memorial College. All rights reserved.
+            © 2026 Master Tara Singh Memorial College for Women, Ludhiana. All rights reserved.
             <span className="mx-2 hidden md:inline">|</span>
             <br className="md:hidden" />
             Designed &amp; Developed by{' '}
@@ -112,7 +141,7 @@ export default function Footer() {
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-accent transition">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-accent transition">Terms</Link>
-            <Link to="/sitemap" className="hover:text-accent transition">Sitemap</Link>
+            <Link to="/facilities" className="hover:text-accent transition">Campus Life</Link>
           </div>
         </div>
       </div>
