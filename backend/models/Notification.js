@@ -10,7 +10,8 @@ const Notification = sequelize.define('Notification', {
     defaultValue: 'general',
   },
   pdf_url: { type: DataTypes.STRING(255) },
-  publish_date: { type: DataTypes.DATEONLY },
+  link_url: { type: DataTypes.STRING(255), allowNull: true }, // ✅ new optional link field
+  publish_date: { type: DataTypes.DATEONLY, allowNull: true },
 });
 
 export default Notification;

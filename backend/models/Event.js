@@ -17,7 +17,7 @@ const Event = sequelize.define('Event', {
   },
   event_date: {
     type: DataTypes.DATEONLY,
-    allowNull: false,
+    allowNull: true,   // ✅ allow null if no verified date
   },
   venue: {
     type: DataTypes.STRING(150),

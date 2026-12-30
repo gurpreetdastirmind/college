@@ -10,7 +10,7 @@ import aboutimg from '../image/01.jpg';
 import aboutimg1 from '../image/images.jpg';
 import {
   FaGraduationCap, FaBook, FaFlask, FaLaptop, FaFutbol,
- FaAward, FaBullhorn, FaCalendarAlt,
+  FaAward, FaBullhorn, FaCalendarAlt,
   FaQuoteLeft, FaArrowRight, FaUniversity,
 } from 'react-icons/fa';
 
@@ -42,8 +42,7 @@ const COLLEGE_GLANCE = [
   { value: '40,000+', label: 'Library Books' },
 ];
 
-// Verified affiliations (UGC / NCTE / NAAC cards withheld until current certificates are available)
-// Accreditations & Affiliations
+// Verified affiliations (NCTE/NAAC cards withheld pending valid current certificates)
 const AFFILIATIONS = [
   {
     title: 'Panjab University',
@@ -104,16 +103,6 @@ export default function Home() {
         if (list.length) setEvents(list.slice(0, 4));
       })
       .catch(() => {});
-
-    // Activities fallback
-    api.get('/activities')
-      .then(({ data }) => {
-        const list = data.activities || data.events || data || [];
-        setEvents((prev) =>
-          prev.length ? prev : Array.isArray(list) ? list.slice(0, 4) : []
-        );
-      })
-      .catch(() => {});
   }, []);
 
   const formatEventDate = (rawDate) => {
@@ -126,15 +115,16 @@ export default function Home() {
     };
   };
 
-  const fallbackEvents = [
-    { id: 'f1', title: 'National Seminar on Modern Pedagogy', venue: 'Main Auditorium', date: '2026-10-15' },
-    { id: 'f2', title: 'Annual Sports Meet 2026', venue: 'College Ground', date: '2026-10-22' },
-    { id: 'f3', title: 'Inter-College Youth Festival', venue: 'Campus-wide', date: '2026-11-05' },
-    { id: 'f4', title: 'Annual Convocation 2026', venue: 'Convention Hall', date: '2026-11-18' },
+  // Only genuine notices fallback (no invented dates)
+  const fallbackNotices = [
+    { id: 1, title: 'College Prospectus 2026-27', publish_date: null, link: '/academics/prospectus' },
+    { id: 2, title: 'Academic Calendar 2026-27', publish_date: null, link: '/academics/calendar' },
+    { id: 3, title: 'Annual Convocation — 18 April 2026 (Past Event)', publish_date: null, link: null },
+    { id: 4, title: 'NCC and NSS College Highlights', publish_date: null, link: null },
   ];
 
-  const displayEvents = events.length ? events : fallbackEvents;
-
+  const displayNotices = notices.length ? notices : fallbackNotices;
+  const displayEvents = events.length ? events : []; // only approved real events
   const galleryItems = gallery.length ? gallery : FALLBACK_GALLERY;
 
   return (
@@ -199,7 +189,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= COLLEGE AT A GLANCE (verified figures) ================= */}
+      {/* ================= COLLEGE AT A GLANCE ================= */}
       <section className="py-12 bg-primary">
         <div className="container-custom">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
@@ -257,12 +247,9 @@ export default function Home() {
             {[
               { icon: <FaGraduationCap />, title: 'Expert Faculty', desc: 'Highly qualified and experienced teaching staff dedicated to student success.' },
               { icon: <FaBook />, title: 'Rich Curriculum', desc: 'Comprehensive UG, PG, and vocational programs aligned with industry needs.' },
-              { icon: <FaFlask />, title: 'Modern Labs',desc: 'Four computer labs and practical departmental labs for fashion design, home science, psychology, fine arts and office management.' },
+              { icon: <FaFlask />, title: 'Modern Labs', desc: 'Four computer labs and practical departmental labs for fashion design, home science, psychology, fine arts and office management.' },
               { icon: <FaLaptop />, title: 'Smart Classrooms', desc: 'ICT-enabled classrooms with audio-visual aids for interactive learning.' },
-              {
-                icon: <FaUniversity />,
-                title: 'Digital Library',
-                desc: 'Air-conditioned computerized library with more than 40,000 books, journals, magazines and a book bank.',},
+              { icon: <FaUniversity />, title: 'Digital Library', desc: 'Air-conditioned computerized library with more than 40,000 books, journals, magazines and a book bank.' },
               { icon: <FaFutbol />, title: 'Sports & Culture', desc: 'Excellent sports facilities and vibrant cultural activities year-round.' },
             ].map((item, i) => (
               <div key={i} className="bg-gray-50 p-6 rounded-xl border border-gray-100 hover:shadow-lg hover:border-accent transition-all">
@@ -291,10 +278,14 @@ export default function Home() {
               { icon: <FaUniversity />, title: 'Seminar Hall (300 seats)', color: 'from-yellow-500 to-yellow-700', to: '/facilities' },
               { icon: <FaAward />, title: 'Scholarships', color: 'from-teal-500 to-teal-700', to: '/scholarships' },
             ].map((f, i) => (
-              <div key={i} className={`bg-gradient-to-br ${f.color} text-white p-6 rounded-xl text-center hover:scale-105 transition-transform cursor-pointer`}>
+              <Link
+                key={i}
+                to={f.to}
+                className={`bg-gradient-to-br ${f.color} text-white p-6 rounded-xl text-center hover:scale-105 transition-transform cursor-pointer block`}
+              >
                 <div className="text-4xl mb-3 flex justify-center">{f.icon}</div>
                 <p className="font-semibold">{f.title}</p>
-              </div>
+              </Link>
             ))}
           </div>
           <div className="text-center mt-10">
@@ -342,19 +333,16 @@ export default function Home() {
                 <FaBullhorn className="text-accent" /> Notices & Announcements
               </h3>
               <ul className="space-y-3">
-                {(notices.length ? notices : [
-                  { id: 1, title: 'Admissions Open for Session 2026-27', publish_date: '2026-10-05' },
-                  { id: 2, title: 'National Seminar on Modern Pedagogy - 15 Oct', publish_date: '2026-10-01' },
-                  { id: 3, title: 'Annual Sports Meet 2026 Registration Open', publish_date: '2026-09-28' },
-                  { id: 4, title: 'Scholarship Applications Now Open', publish_date: '2026-09-25' },
-                ]).map((n) => (
+                {displayNotices.map((n) => (
                   <li key={n.id} className="flex gap-3 border-b border-gray-100 pb-3 last:border-0">
                     <FaCalendarAlt className="text-accent mt-1 flex-shrink-0" />
                     <div>
                       <p className="text-sm font-medium text-gray-800">{n.title}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">
-                        {n.publish_date ? new Date(n.publish_date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : ''}
-                      </p>
+                      {n.publish_date && (
+                        <p className="text-xs text-gray-500 mt-0.5">
+                          {new Date(n.publish_date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                        </p>
+                      )}
                     </div>
                   </li>
                 ))}
@@ -364,12 +352,50 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Upcoming Events */}
+            {/* Important Resources (replaces Upcoming Events) */}
             <div className="bg-white rounded-xl shadow-md p-6">
+              <h3 className="font-bold text-primary text-lg mb-4 flex items-center gap-2">
+                <FaCalendarAlt className="text-accent" /> Important Resources
+              </h3>
+              <ul className="space-y-4">
+                <li className="flex gap-4 border-b border-gray-100 pb-3">
+                  <div className="bg-primary text-white text-center rounded-lg w-14 h-14 flex-shrink-0 flex flex-col items-center justify-center">
+                    <span className="text-lg font-bold leading-none">26</span>
+                    <span className="text-[10px] tracking-wider">27</span>
+                  </div>
+                  <div>
+                    <Link to="/academics/prospectus" className="text-sm font-medium text-gray-800 hover:text-accent">
+                      College Prospectus 2026–27
+                    </Link>
+                    <p className="text-xs text-gray-500 mt-0.5">Programmes, eligibility, fees & admission guidelines</p>
+                  </div>
+                </li>
+                <li className="flex gap-4 border-b border-gray-100 pb-3 last:border-0">
+                  <div className="bg-primary text-white text-center rounded-lg w-14 h-14 flex-shrink-0 flex flex-col items-center justify-center">
+                    <span className="text-lg font-bold leading-none">AC</span>
+                    <span className="text-[10px] tracking-wider">26–27</span>
+                  </div>
+                  <div>
+                    <Link to="/academics/calendar" className="text-sm font-medium text-gray-800 hover:text-accent">
+                      Academic Calendar 2026–27
+                    </Link>
+                    <p className="text-xs text-gray-500 mt-0.5">Revised Panjab University calendar</p>
+                  </div>
+                </li>
+              </ul>
+              <Link to="/news" className="inline-block mt-4 text-primary font-semibold text-sm hover:text-accent">
+                View All Resources →
+              </Link>
+            </div>
+          </div>
+
+          {/* Approved upcoming events (only shown if real events exist) */}
+          {displayEvents.length > 0 && (
+            <div className="mt-8 bg-white rounded-xl shadow-md p-6">
               <h3 className="font-bold text-primary text-lg mb-4 flex items-center gap-2">
                 <FaCalendarAlt className="text-accent" /> Upcoming Events
               </h3>
-              <ul className="space-y-4">
+              <ul className="grid md:grid-cols-2 gap-4">
                 {displayEvents.map((e, i) => {
                   const rawDate = e.publish_date || e.event_date || e.date || e.activity_date || e.createdAt;
                   const { date, month } = formatEventDate(rawDate);
@@ -388,11 +414,8 @@ export default function Home() {
                   );
                 })}
               </ul>
-              <Link to="/news" className="inline-block mt-4 text-primary font-semibold text-sm hover:text-accent">
-                View All Events →
-              </Link>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
