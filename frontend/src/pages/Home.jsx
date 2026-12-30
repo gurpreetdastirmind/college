@@ -10,7 +10,7 @@ import aboutimg from '../image/01.jpg';
 import aboutimg1 from '../image/images.jpg';
 import {
   FaGraduationCap, FaBook, FaFlask, FaLaptop, FaFutbol,
-  FaBus, FaAward, FaBullhorn, FaCalendarAlt,
+ FaAward, FaBullhorn, FaCalendarAlt,
   FaQuoteLeft, FaArrowRight, FaUniversity,
 } from 'react-icons/fa';
 
@@ -257,9 +257,12 @@ export default function Home() {
             {[
               { icon: <FaGraduationCap />, title: 'Expert Faculty', desc: 'Highly qualified and experienced teaching staff dedicated to student success.' },
               { icon: <FaBook />, title: 'Rich Curriculum', desc: 'Comprehensive UG, PG, and vocational programs aligned with industry needs.' },
-              { icon: <FaFlask />, title: 'Modern Labs', desc: 'Well-equipped science, computer, and language labs for hands-on learning.' },
+              { icon: <FaFlask />, title: 'Modern Labs',desc: 'Four computer labs and practical departmental labs for fashion design, home science, psychology, fine arts and office management.' },
               { icon: <FaLaptop />, title: 'Smart Classrooms', desc: 'ICT-enabled classrooms with audio-visual aids for interactive learning.' },
-              { icon: <FaUniversity />, title: 'Digital Library', desc: '40,000+ library books and e-resources for academic enrichment.' },
+              {
+                icon: <FaUniversity />,
+                title: 'Digital Library',
+                desc: 'Air-conditioned computerized library with more than 40,000 books, journals, magazines and a book bank.',},
               { icon: <FaFutbol />, title: 'Sports & Culture', desc: 'Excellent sports facilities and vibrant cultural activities year-round.' },
             ].map((item, i) => (
               <div key={i} className="bg-gray-50 p-6 rounded-xl border border-gray-100 hover:shadow-lg hover:border-accent transition-all">
@@ -281,12 +284,12 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { icon: <FaUniversity />, title: 'Library', color: 'from-blue-500 to-blue-700' },
-              { icon: <FaLaptop />, title: 'Computer Lab', color: 'from-purple-500 to-purple-700' },
-              { icon: <FaFlask />, title: 'Science Labs', color: 'from-green-500 to-green-700' },
-              { icon: <FaFutbol />, title: 'Sports', color: 'from-orange-500 to-orange-700' },
-              { icon: <FaBus />, title: 'Transport', color: 'from-yellow-500 to-yellow-700' },
-              { icon: <FaAward />, title: 'Scholarships', color: 'from-teal-500 to-teal-700' },
+              { icon: <FaUniversity />, title: 'Library', color: 'from-blue-500 to-blue-700', to: '/facilities' },
+              { icon: <FaLaptop />, title: 'Computer Lab', color: 'from-purple-500 to-purple-700', to: '/facilities' },
+              { icon: <FaFlask />, title: 'Departmental Labs', color: 'from-green-500 to-green-700', to: '/facilities' },
+              { icon: <FaFutbol />, title: 'Sports', color: 'from-orange-500 to-orange-700', to: '/facilities' },
+              { icon: <FaUniversity />, title: 'Seminar Hall (300 seats)', color: 'from-yellow-500 to-yellow-700', to: '/facilities' },
+              { icon: <FaAward />, title: 'Scholarships', color: 'from-teal-500 to-teal-700', to: '/scholarships' },
             ].map((f, i) => (
               <div key={i} className={`bg-gradient-to-br ${f.color} text-white p-6 rounded-xl text-center hover:scale-105 transition-transform cursor-pointer`}>
                 <div className="text-4xl mb-3 flex justify-center">{f.icon}</div>
