@@ -21,7 +21,7 @@ export default function Placements() {
   useEffect(() => {
     api.get('/placements')
       .then(({ data }) => setPlacements(data.placements || []))
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const resolveImg = (url) => {
@@ -133,16 +133,9 @@ export default function Placements() {
                   )}
                   <div>
                     <h4 className="font-bold text-primary">{p.student_name}</h4>
-                    {p.course && (
-                      <p className="text-xs text-gray-500">
-                        {p.course} {p.year ? `(${p.year})` : ''}
-                      </p>
-                    )}
-                    {p.company && (
-                      <p className="text-sm text-gray-700 mt-1">
-                        {p.role ? `${p.role}, ` : ''}{p.company}
-                      </p>
-                    )}
+                    {p.role && <p className="text-sm text-gray-700 mt-1">{p.role}</p>}
+                    {p.company && <p className="text-sm text-gray-700">{p.company}</p>}
+                    {p.course && <p className="text-xs text-gray-500 mt-1">{p.course}</p>}
                     {p.package && <p className="text-xs text-accent font-semibold mt-0.5">{p.package}</p>}
                     {p.quote && <p className="text-xs text-gray-500 italic mt-1">"{p.quote}"</p>}
                   </div>
