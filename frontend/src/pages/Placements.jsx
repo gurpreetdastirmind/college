@@ -170,64 +170,6 @@ export default function Placements() {
             ))}
           </div>
         </div>
-
-        {/* University Merit Holders */}
-        <div>
-          <h2 className="text-2xl font-bold text-primary mb-6 text-center">
-            University Merit Holders
-          </h2>
-          <div className="overflow-x-auto bg-white rounded-lg shadow">
-            <table className="w-full text-sm text-left">
-              <thead className="bg-primary text-white">
-                <tr>
-                  <th className="px-4 py-3">Student</th>
-                  <th className="px-4 py-3">Programme / Semester</th>
-                  <th className="px-4 py-3">University Position</th>
-                  <th className="px-4 py-3">Session</th>
-                </tr>
-              </thead>
-              <tbody>
-                {universityMerit.map((m, i) => (
-                  <tr key={i} className="border-b last:border-b-0">
-                    <td className="px-4 py-2 font-medium text-gray-800">{m.student}</td>
-                    <td className="px-4 py-2 text-gray-700">{m.programme}</td>
-                    <td className="px-4 py-2 text-gray-700">{m.position}</td>
-                    <td className="px-4 py-2 text-gray-700">{m.session}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* PGDCA Merit */}
-        <div>
-          <h2 className="text-2xl font-bold text-primary mb-6 text-center">
-            PGDCA Merit Holders
-          </h2>
-          <div className="overflow-x-auto bg-white rounded-lg shadow">
-            <table className="w-full text-sm text-left">
-              <thead className="bg-primary text-white">
-                <tr>
-                  <th className="px-4 py-3">Student</th>
-                  <th className="px-4 py-3">Semester</th>
-                  <th className="px-4 py-3">Position</th>
-                  <th className="px-4 py-3">Session</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pgdcaMerit.map((m, i) => (
-                  <tr key={i} className="border-b last:border-b-0">
-                    <td className="px-4 py-2 font-medium text-gray-800">{m.student}</td>
-                    <td className="px-4 py-2 text-gray-700">{m.semester}</td>
-                    <td className="px-4 py-2 text-gray-700">{m.position}</td>
-                    <td className="px-4 py-2 text-gray-700">{m.session}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </div>
   );
