@@ -243,10 +243,7 @@ export default function Home() {
             <div className="md:col-span-2 p-10">
               <FaQuoteLeft className="text-4xl text-accent mb-4" />
               <p className="text-gray-700 italic mb-4 leading-relaxed">
-                &ldquo;At MTSM College, we believe that education is the most powerful tool for
-                transforming lives. Our mission is to provide an environment where young women
-                can discover their potential, develop critical thinking, and emerge as confident,
-                compassionate leaders ready to serve society.&rdquo;
+                &ldquo;Education is at the heart of every society. It enables us to learn, develop our abilities, build character and become self-sufficient. Master Tara Singh Memorial College for Women has been imparting quality education, enriched with hands-on experience, in the streams of Arts, Commerce and Information Technology.&rdquo;
               </p>
               <Link to="/about/principal-message" className="text-primary font-semibold hover:text-accent inline-flex items-center gap-2">
                 Read Full Message <FaArrowRight className="text-xs" />
@@ -570,7 +567,7 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
-              to="/admissions/apply"
+              to="/admissions"
               className="bg-accent hover:bg-accent-dark text-white px-8 py-3 rounded-lg font-semibold transition inline-flex items-center gap-2"
             >
               Apply Now <FaArrowRight />

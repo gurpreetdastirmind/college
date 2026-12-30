@@ -6,7 +6,7 @@ export default function StatsCounter() {
     { icon: <FaUsers />, target: 50, suffix: '+', label: 'Expert Faculty' },
     { icon: <FaGraduationCap />, target: 15, suffix: '+', label: 'Courses Offered' },
     { icon: <FaTrophy />, target: 95, suffix: '%', label: 'Placement Rate' },
-    { icon: <FaBook />, target: 10000, suffix: '+', label: 'Library Books' },
+    { icon: <FaBook />, target: 40000, suffix: '+', label: 'Library Books' },
   ];
 
   const [counts, setCounts] = useState(stats.map(() => 0));
