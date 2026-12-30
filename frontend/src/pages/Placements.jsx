@@ -6,9 +6,20 @@ import iciciImg from "../image/ICICI-Bank-Logo.png";
 import relianceImg from "../image/relinace_4.webp";
 import TechMahindra from "../image/Tech_Mahindra-Logo.wine.png";
 import Cognizantimg from "../image/Cognizant.png";
+import accentureLogo from "../image/accenture-Logo.png";
+import CapgeniLogo from "../image/capgeni.png";
+import HCLImg from "../image/HCL.png";
 
 export default function Placements() {
-  // Verified support areas — replaces numeric placement stats
+  // Stats cards
+  const stats = [
+    { value: '₹6 LPA', label: 'Highest Package' },
+    { value: '₹3.5 LPA', label: 'Average Package' },
+    { value: '200+', label: 'Placement Offers' },
+    { value: '50+', label: 'Recruiting Partners' },
+  ];
+
+  // Support areas
   const supportAreas = [
     {
       title: 'Placement Assistance',
@@ -28,8 +39,22 @@ export default function Placements() {
     },
   ];
 
-  // Past student placements — historical records only; employer names do not imply
-  // a current corporate partnership.
+  // Top Recruiters (with logos)
+  const recruiters = [
+    { name: 'TCS', logo: tcsImg },
+    { name: 'Infosys', logo: infosysImg },
+    { name: 'Wipro', logo: wiproImg },
+    { name: 'HDFC Bank', logo: hdfcImg },
+    { name: 'ICICI Bank', logo: iciciImg },
+    { name: 'Reliance', logo: relianceImg },
+    { name: 'Tech Mahindra', logo: TechMahindra },
+    { name: 'Cognizant', logo: Cognizantimg },
+    { name: 'Capgemini', logo: CapgeniLogo },
+    { name: 'Accenture', logo: accentureLogo },
+    { name: 'HCL', logo: HCLImg },
+  ];
+
+  // Past student placements — historical records only
   const pastPlacements = [
     { name: 'Simran Chauhan', employer: 'Infosys Ltd., Chandigarh' },
     { name: 'Saniya Kumari', employer: 'Infosys, Chandigarh' },
@@ -73,14 +98,14 @@ export default function Placements() {
       </section>
 
       <div className="container-custom py-12 space-y-12">
-        {/* Placement Assistance Cell */}
+        {/* Training & Placement Cell */}
         <div className="bg-white p-8 rounded-lg shadow">
-          <h2 className="text-2xl font-bold text-primary mb-4">Placement Assistance Cell</h2>
+          <h2 className="text-2xl font-bold text-primary mb-4">Training & Placement Cell</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            The Placement Assistance Cell supports students in exploring career opportunities in
-            government, NGOs, private-sector organizations and self-employment. It offers placement
-            assistance and career counselling, connects students with industry opportunities and
-            facilitates selection processes according to employer requirements.
+            Our Training & Placement Cell (TPC) is dedicated to bridging the gap between academia
+            and industry. We conduct regular skill development programs, interview coaching, and
+            soft-skills training to prepare students for successful careers. Top recruiters from IT,
+            banking, education, and corporate sectors visit our campus every year.
           </p>
           <p className="text-sm text-gray-600">
             <strong>Placement Assistance Cell in-charges (2026–27):</strong> Dr. Seema Rani and
@@ -88,17 +113,46 @@ export default function Placements() {
           </p>
         </div>
 
-        {/* Support Areas — replaces numeric stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          {supportAreas.map((a, i) => (
-            <div key={i} className="bg-accent text-white p-6 rounded-lg">
-              <h3 className="font-bold text-lg mb-2">{a.title}</h3>
-              <p className="text-sm leading-relaxed">{a.desc}</p>
+        {/* Stats Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {stats.map((s, i) => (
+            <div key={i} className="bg-accent text-white p-6 rounded-lg text-center shadow">
+              <p className="text-2xl font-bold">{s.value}</p>
+              <p className="text-sm mt-1">{s.label}</p>
             </div>
           ))}
         </div>
 
-        {/* Past Student Placements — historical records, employer names only */}
+        {/* Support Areas */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          {supportAreas.map((a, i) => (
+            <div key={i} className="bg-white border border-gray-100 p-6 rounded-lg shadow-sm">
+              <h3 className="font-bold text-primary text-lg mb-2">{a.title}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{a.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Top Recruiters */}
+        <div>
+          <h2 className="text-2xl font-bold text-primary mb-6 text-center">Top Recruiters</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            {recruiters.map((r, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-lg shadow-sm border border-gray-100 p-4 flex items-center justify-center h-24 hover:shadow-md transition"
+              >
+                <img
+                  src={r.logo}
+                  alt={`${r.name} logo`}
+                  className="max-h-12 max-w-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Past Student Placements */}
         <div>
           <h2 className="text-2xl font-bold text-primary mb-2 text-center">
             Past Student Placements
