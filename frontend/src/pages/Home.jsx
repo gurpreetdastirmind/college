@@ -42,6 +42,17 @@ const COLLEGE_GLANCE = [
   { value: '40,000+', label: 'Library Books' },
 ];
 
+// Verified affiliations (UGC / NCTE / NAAC cards withheld until current certificates are available)
+const AFFILIATIONS = [
+  {
+    title: 'Panjab University',
+    subtitle: 'Affiliated',
+    cardClass: 'bg-blue-50 border border-blue-200',
+    titleClass: 'text-blue-800',
+    subClass: 'text-blue-600',
+  },
+];
+
 export default function Home() {
   const [courses, setCourses] = useState([]);
   const [notices, setNotices] = useState([]);
@@ -122,6 +133,26 @@ export default function Home() {
     <div className="bg-gray-50">
       <NoticeTicker />
       <HeroSlider />
+
+      {/* ================= ACCREDITATIONS & AFFILIATIONS ================= */}
+      <section className="py-10 bg-white border-b border-gray-100">
+        <div className="container-custom">
+          <p className="text-center text-xs sm:text-sm font-semibold uppercase tracking-wider text-gray-500 mb-6">
+            Accreditations &amp; Affiliations
+          </p>
+          <div className="flex flex-wrap justify-center gap-5 max-w-4xl mx-auto">
+            {AFFILIATIONS.map((a) => (
+              <div
+                key={a.title}
+                className={`${a.cardClass} rounded-xl px-8 py-5 text-center min-w-[220px] shadow-sm`}
+              >
+                <h3 className={`text-lg font-bold ${a.titleClass}`}>{a.title}</h3>
+                <p className={`text-xs font-medium mt-1 ${a.subClass}`}>{a.subtitle}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ================= WELCOME / ABOUT ================= */}
       <section className="py-20 bg-white">
