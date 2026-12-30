@@ -568,6 +568,28 @@ export default function CourseDetail() {
     );
   }
 
+  
+  // ✅ Block unpublished M.Ed / B.Ed records from direct detail route
+  const blockedName = (course.name || '').toUpperCase();
+  const isBlockedEducation =
+    blockedName.includes('M.ED') ||
+    blockedName.includes('B.ED') ||
+    (course.stream || '').toUpperCase() === 'EDUCATION';
+
+  if (isBlockedEducation) {
+    return (
+      <div className="container-custom py-20 text-center">
+        <h1 className="text-2xl font-bold text-primary mb-4">Course not available</h1>
+        <p className="text-gray-600 mb-4">
+          This programme is not currently published in the college catalogue.
+        </p>
+        <Link to="/courses" className="text-accent hover:underline">
+          ← Back to Courses
+        </Link>
+      </div>
+    );
+  }
+
   const facilities = [
     'ICT Classroom',
     'Language Lab',
@@ -911,7 +933,10 @@ export default function CourseDetail() {
           <div className="space-y-3 text-sm">
             <div className="flex justify-between border-b pb-2">
               <span className="text-gray-600">Duration</span>
-              <span className="font-semibold">{course.duration} Years</span>
+              <span className="font-semibold">
+              {String(course.duration || '').toUpperCase().includes('YEAR')
+                ? course.duration
+                : `${course.duration} Years`}</span>
             </div>
             <div className="flex justify-between border-b pb-2">
               <span className="text-gray-600">Seats</span>
@@ -921,6 +946,9 @@ export default function CourseDetail() {
               <span className="text-gray-600">Fees</span>
               <span className="font-semibold">{displayFees}/yr</span>
             </div>
+            <span className="font-semibold">
+              {nameUpper.includes('MBACIT') ? '80' : 'As per college office'}
+            </span>
           </div>
           <div className="mt-4">
             <p className="text-sm text-gray-600 mb-1">Eligibility</p>
