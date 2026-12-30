@@ -54,24 +54,10 @@ const AFFILIATIONS = [
   },
   {
     title: 'UGC',
-    subtitle: 'Recognized 2(f) & 12(B)',
+    subtitle: 'Listed under 2(f) & 12(B)',
     cardClass: 'bg-green-50 border border-green-200',
     titleClass: 'text-green-800',
     subClass: 'text-green-600',
-  },
-  {
-    title: 'NCTE',
-    subtitle: 'Approved',
-    cardClass: 'bg-purple-50 border border-purple-200',
-    titleClass: 'text-purple-800',
-    subClass: 'text-purple-600',
-  },
-  {
-    title: 'NAAC',
-    subtitle: "Accredited 'A' Grade",
-    cardClass: 'bg-yellow-50 border border-yellow-200',
-    titleClass: 'text-yellow-800',
-    subClass: 'text-yellow-600',
   },
 ];
 

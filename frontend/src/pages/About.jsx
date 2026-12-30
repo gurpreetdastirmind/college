@@ -94,8 +94,6 @@ export default function About() {
           <ul className="space-y-2 text-gray-700">
             <li>✅ Affiliated to Panjab University, Chandigarh</li>
             <li>✅ Recognized by UGC under Section 2(f) &amp; 12(B)</li>
-            <li>✅ NCTE Approved (for B.Ed program)</li>
-            <li>✅ NAAC Accredited</li>
           </ul>
         </div>
       </div>
