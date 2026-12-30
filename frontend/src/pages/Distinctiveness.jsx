@@ -1,11 +1,25 @@
 export default function Distinctiveness() {
   const points = [
-    { title: 'Women Empowerment Focus', desc: 'Dedicated to empowering young women through education.' },
-    { title: 'Affordable Quality Education', desc: 'Merit-based fee structure with scholarships for deserving students.' },
-    { title: 'Strong Community Outreach', desc: 'NSS, NCC, and Red Ribbon Club activities in nearby villages.' },
-    { title: 'Experienced Faculty', desc: 'Highly qualified teaching staff with Ph.D. and NET credentials.' },
-    { title: 'Modern Infrastructure', desc: 'ICT-enabled classrooms, language lab, library, and psychology lab.' },
-    { title: 'Placement Support', desc: 'Dedicated Training & Placement Cell with industry tie-ups.' },
+    {
+      title: "Women's Empowerment",
+      desc: 'Quality education and value-based nurturing support women’s confidence, academic development and economic independence.',
+    },
+    {
+      title: 'Student Support',
+      desc: 'Scholarship guidance, book bank assistance, remedial classes, counselling and career guidance.',
+    },
+    {
+      title: 'Practical Learning',
+      desc: 'Computer, fashion design, home science and other departmental labs support practical learning.',
+    },
+    {
+      title: 'Community Engagement',
+      desc: 'NCC and NSS support community service and awareness activities.',
+    },
+    {
+      title: 'Placement Assistance',
+      desc: 'Career counselling, placement assistance and self-employment guidance.',
+    },
   ];
 
   return (
@@ -13,7 +27,7 @@ export default function Distinctiveness() {
       <section className="bg-primary text-white py-16">
         <div className="container-custom text-center">
           <h1 className="text-4xl font-bold mb-2">Institutional Distinctiveness</h1>
-          <p className="text-gray-200">What makes us unique</p>
+          <p className="text-gray-200">Verified institutional highlights</p>
         </div>
       </section>
 
