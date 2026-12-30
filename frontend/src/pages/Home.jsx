@@ -69,8 +69,16 @@ export default function Home() {
 
   useEffect(() => {
     api.get('/courses')
-      .then(({ data }) => setCourses((data.courses || data).slice(0, 4)))
-      .catch(() => {});
+  .then(({ data }) => {
+    const all = data.courses || data || [];
+    const featuredNames = ['B.A.', 'B.COM', 'BCA', 'BBA'];
+    const featured = all.filter((c) => {
+      const n = (c.name || '').toUpperCase().replace(/\s+/g, '');
+      return featuredNames.some((f) => n.includes(f.replace(/\s+/g, '')));
+    });
+    setCourses((featured.length ? featured : all).slice(0, 4));
+  })
+  .catch(() => {});
 
     // Notices = non-event notifications; Events = category === 'event'
     api.get('/notifications')
@@ -126,14 +134,14 @@ export default function Home() {
     };
   };
 
-  const fallbackEvents = [
-    { id: 'f1', title: 'National Seminar on Modern Pedagogy', venue: 'Main Auditorium', date: '2026-10-15' },
-    { id: 'f2', title: 'Annual Sports Meet 2026', venue: 'College Ground', date: '2026-10-22' },
-    { id: 'f3', title: 'Inter-College Youth Festival', venue: 'Campus-wide', date: '2026-11-05' },
-    { id: 'f4', title: 'Annual Convocation 2026', venue: 'Convention Hall', date: '2026-11-18' },
-  ];
-
-  const displayEvents = events.length ? events : fallbackEvents;
+  // const fallbackEvents = [
+  //   { id: 'f1', title: 'National Seminar on Modern Pedagogy', venue: 'Main Auditorium', date: '2026-10-15' },
+  //   { id: 'f2', title: 'Annual Sports Meet 2026', venue: 'College Ground', date: '2026-10-22' },
+  //   { id: 'f3', title: 'Inter-College Youth Festival', venue: 'Campus-wide', date: '2026-11-05' },
+  //   { id: 'f4', title: 'Annual Convocation 2026', venue: 'Convention Hall', date: '2026-11-18' },
+  // ];
+  
+  const displayEvents = events.length ? events : [];
 
   const galleryItems = gallery.length ? gallery : FALLBACK_GALLERY;
 
@@ -341,20 +349,26 @@ export default function Home() {
               <h3 className="font-bold text-primary text-lg mb-4 flex items-center gap-2">
                 <FaBullhorn className="text-accent" /> Notices & Announcements
               </h3>
-              <ul className="space-y-3">
+                            <ul className="space-y-3">
                 {(notices.length ? notices : [
-                  { id: 1, title: 'Admissions Open for Session 2026-27', publish_date: '2026-10-05' },
-                  { id: 2, title: 'National Seminar on Modern Pedagogy - 15 Oct', publish_date: '2026-10-01' },
-                  { id: 3, title: 'Annual Sports Meet 2026 Registration Open', publish_date: '2026-09-28' },
-                  { id: 4, title: 'Scholarship Applications Now Open', publish_date: '2026-09-25' },
+                  { id: 1, title: 'College Prospectus 2026–27', publish_date: null },
+                  { id: 2, title: 'Academic Calendar 2026–27', publish_date: null },
+                  { id: 3, title: 'Annual Convocation — 18 April 2026 (Past Event)', publish_date: null },
+                  { id: 4, title: 'NCC and NSS College Highlights', publish_date: null },
                 ]).map((n) => (
                   <li key={n.id} className="flex gap-3 border-b border-gray-100 pb-3 last:border-0">
                     <FaCalendarAlt className="text-accent mt-1 flex-shrink-0" />
                     <div>
                       <p className="text-sm font-medium text-gray-800">{n.title}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">
-                        {n.publish_date ? new Date(n.publish_date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : ''}
-                      </p>
+                      {n.publish_date && (
+                        <p className="text-xs text-gray-500 mt-0.5">
+                          {new Date(n.publish_date).toLocaleDateString('en-GB', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </p>
+                      )}
                     </div>
                   </li>
                 ))}
@@ -365,33 +379,36 @@ export default function Home() {
             </div>
 
             {/* Upcoming Events */}
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <h3 className="font-bold text-primary text-lg mb-4 flex items-center gap-2">
-                <FaCalendarAlt className="text-accent" /> Upcoming Events
-              </h3>
-              <ul className="space-y-4">
-                {displayEvents.map((e, i) => {
-                  const rawDate = e.publish_date || e.event_date || e.date || e.activity_date || e.createdAt;
-                  const { date, month } = formatEventDate(rawDate);
-                  const venue = e.venue || e.location || e.place || 'Campus';
-                  return (
-                    <li key={e.id || i} className="flex gap-4 border-b border-gray-100 pb-3 last:border-0">
-                      <div className="bg-primary text-white text-center rounded-lg w-14 h-14 flex-shrink-0 flex flex-col items-center justify-center">
-                        <span className="text-lg font-bold leading-none">{date}</span>
-                        <span className="text-[10px] tracking-wider">{month}</span>
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-800">{e.title || e.name}</p>
-                        <p className="text-xs text-gray-500 mt-0.5">📍 {venue}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-              <Link to="/news" className="inline-block mt-4 text-primary font-semibold text-sm hover:text-accent">
-                View All Events →
-              </Link>
-            </div>
+                        {/* Upcoming Events — only shown if approved events exist */}
+            {displayEvents.length > 0 && (
+              <div className="bg-white rounded-xl shadow-md p-6">
+                <h3 className="font-bold text-primary text-lg mb-4 flex items-center gap-2">
+                  <FaCalendarAlt className="text-accent" /> Upcoming Events
+                </h3>
+                <ul className="space-y-4">
+                  {displayEvents.map((e, i) => {
+                    const rawDate = e.publish_date || e.event_date || e.date || e.activity_date || e.createdAt;
+                    const { date, month } = formatEventDate(rawDate);
+                    const venue = e.venue || e.location || e.place || 'Campus';
+                    return (
+                      <li key={e.id || i} className="flex gap-4 border-b border-gray-100 pb-3 last:border-0">
+                        <div className="bg-primary text-white text-center rounded-lg w-14 h-14 flex-shrink-0 flex flex-col items-center justify-center">
+                          <span className="text-lg font-bold leading-none">{date}</span>
+                          <span className="text-[10px] tracking-wider">{month}</span>
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-800">{e.title || e.name}</p>
+                          <p className="text-xs text-gray-500 mt-0.5">📍 {venue}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <Link to="/news" className="inline-block mt-4 text-primary font-semibold text-sm hover:text-accent">
+                  View All Events →
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -545,21 +562,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= CTA BANNER ================= */}
+            {/* ================= CTA BANNER ================= */}
       <section className="py-16 bg-gradient-to-r from-primary to-primary-dark text-white">
         <div className="container-custom text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Ready to Begin Your Journey?
+            Explore MTSM College
           </h2>
           <p className="text-gray-200 mb-8 max-w-2xl mx-auto">
-            Applications for the 2026-27 academic session are now open. Join a legacy of excellence and shape your future with us.
+            Explore programmes, eligibility and admission information for Master Tara Singh
+            Memorial College for Women.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               to="/admissions"
               className="bg-accent hover:bg-accent-dark text-white px-8 py-3 rounded-lg font-semibold transition inline-flex items-center gap-2"
             >
-              Apply Now <FaArrowRight />
+              Admission Information <FaArrowRight />
             </Link>
             <Link
               to="/contact"
