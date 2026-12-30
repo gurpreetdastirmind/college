@@ -6,11 +6,12 @@ const Notification = sequelize.define('Notification', {
   title: { type: DataTypes.STRING(255), allowNull: false },
   description: { type: DataTypes.TEXT },
   category: {
-    type: DataTypes.ENUM('admission', 'exam', 'event', 'scholarship', 'general'),
+    type: DataTypes.STRING(100),
     defaultValue: 'general',
   },
   pdf_url: { type: DataTypes.STRING(255) },
-  publish_date: { type: DataTypes.DATEONLY },
+  link_url: { type: DataTypes.STRING(255), allowNull: true },
+  publish_date: { type: DataTypes.DATEONLY, allowNull: true },
 });
 
 export default Notification;

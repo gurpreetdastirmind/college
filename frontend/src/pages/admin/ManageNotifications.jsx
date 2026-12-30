@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { FaEdit, FaTrash, FaPlus, FaTimes, FaFilePdf } from 'react-icons/fa';
+import { FaEdit, FaTrash, FaPlus, FaTimes } from 'react-icons/fa';
 import api from '../../services/api';
 
 export default function ManageNotifications() {
@@ -27,10 +27,8 @@ export default function ManageNotifications() {
 
   const onSubmit = async (formData) => {
     const fd = new FormData();
-    Object.keys(formData).forEach(k => {
-      if (k === 'pdf' && formData.pdf?.[0]) {
-        fd.append('pdf', formData.pdf[0]);
-      } else {
+    Object.keys(formData).forEach((k) => {
+      if (formData[k] !== undefined && formData[k] !== null) {
         fd.append(k, formData[k]);
       }
     });
@@ -85,22 +83,29 @@ export default function ManageNotifications() {
 
       {showForm && (
         <form onSubmit={handleSubmit(onSubmit)} className="bg-white p-6 rounded-xl shadow-md mb-6 space-y-4">
-          <input {...register('title', { required: true })} placeholder="Notice Title" className="w-full border rounded-lg px-4 py-2" />
-          <textarea {...register('description')} rows="3" placeholder="Description" className="w-full border rounded-lg px-4 py-2"></textarea>
+          <input
+            {...register('title', { required: true })}
+            placeholder="Notice Title"
+            className="w-full border rounded-lg px-4 py-2"
+          />
+          <textarea
+            {...register('description')}
+            rows="3"
+            placeholder="Description"
+            className="w-full border rounded-lg px-4 py-2"
+          />
           <div className="grid md:grid-cols-2 gap-4">
-            <select {...register('category', { required: true })} className="border rounded-lg px-4 py-2">
-              <option value="">-- Select Category --</option>
-              <option value="admission">Admission</option>
-              <option value="exam">Exam</option>
-              <option value="event">Event</option>
-              <option value="scholarship">Scholarship</option>
-              <option value="general">General</option>
-            </select>
-            <input type="date" {...register('publish_date', { required: true })} className="border rounded-lg px-4 py-2" />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1">PDF (Optional)</label>
-            <input type="file" accept="application/pdf" {...register('pdf')} className="w-full" />
+            {/* ✅ Category as free-text input */}
+            <input
+              {...register('category')}
+              placeholder="Category (e.g. general, resource, past-event, highlight)"
+              className="border rounded-lg px-4 py-2"
+            />
+            <input
+              type="date"
+              {...register('publish_date')}
+              className="border rounded-lg px-4 py-2"
+            />
           </div>
           <button type="submit" className="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold">
             {editing ? 'Update' : 'Save'}
@@ -115,17 +120,14 @@ export default function ManageNotifications() {
               <div className="flex-1">
                 <div className="flex gap-2 items-center mb-1">
                   <span className="text-xs bg-accent text-white px-2 py-0.5 rounded-full">
-                    {n.category}
+                    {n.category || 'general'}
                   </span>
-                  <span className="text-xs text-gray-500">{n.publish_date}</span>
+                  {n.publish_date && (
+                    <span className="text-xs text-gray-500">{n.publish_date}</span>
+                  )}
                 </div>
                 <h3 className="font-bold text-primary">{n.title}</h3>
                 {n.description && <p className="text-sm text-gray-600 line-clamp-1">{n.description}</p>}
-                {n.pdf_url && (
-                  <a href={n.pdf_url} className="text-red-600 text-xs flex items-center gap-1 mt-1">
-                    <FaFilePdf /> Download PDF
-                  </a>
-                )}
               </div>
               <div className="flex gap-2">
                 <button onClick={() => { setEditing(n); reset(n); setShowForm(true); }} className="text-blue-600 p-2">
