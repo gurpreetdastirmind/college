@@ -51,6 +51,7 @@ import ManageCommittee from './pages/admin/ManageCommittee';
 import Prospectus from './pages/Prospectus';
 import Toppers from './pages/Toppers';
 import Fees from './pages/Fees';
+import ManageFees from './pages/admin/ManageFees';
 
 // Admin
 import AdminLayout from './pages/admin/AdminLayout';
@@ -99,6 +100,7 @@ export default function App() {
              <Route path="prospectus" element={<ManageProspectus />} />
              <Route path="activities" element={<ManageActivities />} />
              <Route path="events" element={<ManageEvents />} />
+             <Route path="fees" element={<ManageFees />} />
              <Route path="toppers" element={<ManageToppers />} />
           </Route>
 

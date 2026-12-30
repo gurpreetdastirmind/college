@@ -18,6 +18,7 @@ import Prospectus from './Prospectus.js';
 import Activity from './Activity.js'; 
 import Event from './Event.js';
 import Topper from './Topper.js';
+import Fee from './Fee.js';
 
 
 // Associations
@@ -50,5 +51,6 @@ export {
   Prospectus,
   Activity, 
   Event,
-   Topper ,
+  Topper ,
+  Fee,
 };
