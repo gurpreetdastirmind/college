@@ -38,9 +38,9 @@ export default function PrincipalMessage() {
                 Dr. (Mrs.) Kirandeep Kaur
               </h3>
               <p className="text-accent text-sm font-semibold mt-1">Principal</p>
-              <p className="text-xs text-gray-200 mt-1 text-center">
+              {/* <p className="text-xs text-gray-200 mt-1 text-center">
                 M.Ed, Ph.D. (Education)
-              </p>
+              </p> */}
 
               <div className="mt-6 space-y-2 text-xs w-full">
                 <p className="flex items-center gap-2">

@@ -83,7 +83,7 @@ export default function Scholarships() {
           <p className="text-gray-700 leading-relaxed mb-3">
             For eligibility, current income criteria, dates and instructions, consult the official{' '}
             <a
-              href="https://scholarships.gov.in"
+              href="https://scholarships.punjab.gov.in/sp/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary font-semibold underline"

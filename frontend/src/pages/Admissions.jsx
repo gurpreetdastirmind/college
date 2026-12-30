@@ -53,7 +53,7 @@ export default function Admissions() {
             </p>
           </div>
           <a
-            href="https://admissions.punjab.gov.in"
+            href="https://admission.punjab.gov.in/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-lg font-semibold text-sm"
