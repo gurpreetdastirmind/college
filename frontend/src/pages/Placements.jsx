@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import api from '../services/api';
 import tcsImg from "../image/tcs.webp";
 import infosysImg from "../image/infosys.png";
 import wiproImg from "../image/wipro.jpg";
@@ -10,8 +12,24 @@ import accentureLogo from "../image/accenture-Logo.png";
 import CapgeniLogo from "../image/capgeni.png";
 import HCLImg from "../image/HCL.png";
 
+const BACKEND_BASE =
+  import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+
 export default function Placements() {
-  // Stats cards
+  const [placements, setPlacements] = useState([]);
+
+  useEffect(() => {
+    api.get('/placements')
+      .then(({ data }) => setPlacements(data.placements || []))
+      .catch(() => {});
+  }, []);
+
+  const resolveImg = (url) => {
+    if (!url) return null;
+    if (url.startsWith('http')) return url;
+    return `${BACKEND_BASE}${url}`;
+  };
+
   const stats = [
     { value: '₹6 LPA', label: 'Highest Package' },
     { value: '₹3.5 LPA', label: 'Average Package' },
@@ -19,27 +37,13 @@ export default function Placements() {
     { value: '50+', label: 'Recruiting Partners' },
   ];
 
-  // Support areas
   const supportAreas = [
-    {
-      title: 'Placement Assistance',
-      desc: 'Support in exploring career opportunities in government, NGOs, private-sector organizations and self-employment.',
-    },
-    {
-      title: 'Career Counselling',
-      desc: 'Guidance to help students identify and pursue suitable career paths.',
-    },
-    {
-      title: 'Industry Interaction',
-      desc: 'Connecting students with industry opportunities and facilitating selection processes according to employer requirements.',
-    },
-    {
-      title: 'Self-Employment Guidance',
-      desc: 'Encouragement and guidance for students exploring self-employment and entrepreneurial paths.',
-    },
+    { title: 'Placement Assistance', desc: 'Support in exploring career opportunities in government, NGOs, private-sector organizations and self-employment.' },
+    { title: 'Career Counselling', desc: 'Guidance to help students identify and pursue suitable career paths.' },
+    { title: 'Industry Interaction', desc: 'Connecting students with industry opportunities and facilitating selection processes according to employer requirements.' },
+    { title: 'Self-Employment Guidance', desc: 'Encouragement and guidance for students exploring self-employment and entrepreneurial paths.' },
   ];
 
-  // Top Recruiters (with logos)
   const recruiters = [
     { name: 'TCS', logo: tcsImg },
     { name: 'Infosys', logo: infosysImg },
@@ -52,40 +56,6 @@ export default function Placements() {
     { name: 'Capgemini', logo: CapgeniLogo },
     { name: 'Accenture', logo: accentureLogo },
     { name: 'HCL', logo: HCLImg },
-  ];
-
-  // Past student placements — historical records only
-  const pastPlacements = [
-    { name: 'Simran Chauhan', employer: 'Infosys Ltd., Chandigarh' },
-    { name: 'Saniya Kumari', employer: 'Infosys, Chandigarh' },
-    { name: 'Yamini Shreasha', employer: 'HDFC Bank, Rishi Nagar, Ludhiana' },
-    { name: 'Aarchi Arora', employer: 'ITX Web Technologies, Mohali' },
-    { name: 'Bhawna', employer: 'Axis Bank, Malhar Road, Ludhiana' },
-    { name: 'Simranjeet Kaur', employer: 'BEBO Technologies, IT Park, Chandigarh' },
-    { name: 'Pooja Singh', employer: 'Senior Executive, Cognizant, Noida' },
-    { name: 'Ankita', employer: 'Project Coordinator, Devexhub Pvt. Ltd., Chandigarh' },
-    { name: 'Megha', employer: 'Executive, Scotia Bank, Canada' },
-    { name: 'Pooja Chand', employer: 'Floor Manager, SBI Main Branch, Ludhiana' },
-    { name: 'Palak', employer: 'Senior Officer, HDFC Bank' },
-    { name: 'Harshita', employer: 'Web Developer, Digital View India, Ludhiana' },
-  ];
-
-  const universityMerit = [
-    { student: 'Harpreet Kaur', programme: 'BCA I', position: '10th', session: 'Dec 2025' },
-    { student: 'Bandhanpreet', programme: 'BCA IV', position: '3rd', session: 'May 2025' },
-    { student: 'Jaspreet Kaur', programme: 'BCA IV', position: '4th', session: 'May 2025' },
-    { student: 'Kanchan', programme: 'BCA II', position: '10th', session: 'May 2025' },
-    { student: 'Archana', programme: 'BCA I', position: '1st', session: 'Dec 2024' },
-    { student: 'Damini', programme: 'BCA VI', position: '1st (Gold Medal)', session: 'May 2024' },
-  ];
-
-  const pgdcaMerit = [
-    { student: 'Silvia', semester: 'I', position: '7th', session: 'Dec 2022' },
-    { student: 'Ishu', semester: 'II', position: '6th', session: 'May 2022' },
-    { student: 'Ishu', semester: 'I', position: '6th', session: 'Dec 2021' },
-    { student: 'Chandini', semester: 'II', position: '3rd', session: 'May 2018' },
-    { student: 'Chandini', semester: 'I', position: '5th', session: 'Dec 2017' },
-    { student: 'Navjot Kaur', semester: 'II', position: '10th', session: 'May 2017' },
   ];
 
   return (
@@ -102,14 +72,10 @@ export default function Placements() {
         <div className="bg-white p-8 rounded-lg shadow">
           <h2 className="text-2xl font-bold text-primary mb-4">Training & Placement Cell</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            Our Training & Placement Cell (TPC) is dedicated to bridging the gap between academia
-            and industry. We conduct regular skill development programs, interview coaching, and
-            soft-skills training to prepare students for successful careers. Top recruiters from IT,
-            banking, education, and corporate sectors visit our campus every year.
+            Our Training & Placement Cell (TPC) is dedicated to bridging the gap between academia and industry. We conduct regular skill development programs, interview coaching, and soft-skills training to prepare students for successful careers. Top recruiters from IT, banking, education, and corporate sectors visit our campus every year.
           </p>
           <p className="text-sm text-gray-600">
-            <strong>Placement Assistance Cell in-charges (2026–27):</strong> Dr. Seema Rani and
-            Mr. Karun Madan.
+            <strong>Placement Assistance Cell in-charges (2026–27):</strong> Dr. Seema Rani and Mr. Karun Madan.
           </p>
         </div>
 
@@ -138,37 +104,52 @@ export default function Placements() {
           <h2 className="text-2xl font-bold text-primary mb-6 text-center">Top Recruiters</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {recruiters.map((r, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-lg shadow-sm border border-gray-100 p-4 flex items-center justify-center h-24 hover:shadow-md transition"
-              >
-                <img
-                  src={r.logo}
-                  alt={`${r.name} logo`}
-                  className="max-h-12 max-w-full object-contain"
-                />
+              <div key={i} className="bg-white rounded-lg shadow-sm border border-gray-100 p-4 flex items-center justify-center h-24 hover:shadow-md transition">
+                <img src={r.logo} alt={`${r.name} logo`} className="max-h-12 max-w-full object-contain" />
               </div>
             ))}
           </div>
         </div>
 
-        {/* Past Student Placements */}
+        {/* Past Student Placements — from backend */}
         <div>
-          <h2 className="text-2xl font-bold text-primary mb-2 text-center">
-            Past Student Placements
-          </h2>
+          <h2 className="text-2xl font-bold text-primary mb-2 text-center">Past Student Placements</h2>
           <p className="text-sm text-gray-500 text-center mb-6">
-            Historical placement records. Employer names are shown for information only and do not
-            imply a current corporate partnership.
+            Historical placement records. Employer names are shown for information only and do not imply a current corporate partnership.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {pastPlacements.map((p, i) => (
-              <div key={i} className="bg-white p-5 rounded-lg shadow">
-                <h4 className="font-bold text-primary">{p.name}</h4>
-                <p className="text-sm text-gray-600 mt-1">{p.employer}</p>
-              </div>
-            ))}
-          </div>
+
+          {placements.length === 0 ? (
+            <p className="text-center text-gray-500">No placement records yet.</p>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {placements.map((p) => (
+                <div key={p.id} className="bg-white p-5 rounded-lg shadow flex gap-4">
+                  {p.photo && (
+                    <img
+                      src={resolveImg(p.photo)}
+                      alt={p.student_name}
+                      className="w-20 h-24 object-cover rounded-lg flex-shrink-0"
+                    />
+                  )}
+                  <div>
+                    <h4 className="font-bold text-primary">{p.student_name}</h4>
+                    {p.course && (
+                      <p className="text-xs text-gray-500">
+                        {p.course} {p.year ? `(${p.year})` : ''}
+                      </p>
+                    )}
+                    {p.company && (
+                      <p className="text-sm text-gray-700 mt-1">
+                        {p.role ? `${p.role}, ` : ''}{p.company}
+                      </p>
+                    )}
+                    {p.package && <p className="text-xs text-accent font-semibold mt-0.5">{p.package}</p>}
+                    {p.quote && <p className="text-xs text-gray-500 italic mt-1">"{p.quote}"</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

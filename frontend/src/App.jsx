@@ -68,7 +68,7 @@ import ManageProspectus from './pages/admin/ManageProspectus';
 import ManageActivities from './pages/admin/ManageActivities';
 import ManageEvents from './pages/admin/ManageEvents';
 import ManageToppers from './pages/admin/ManageToppers';
-
+import ManagePlacements from './pages/admin/ManagePlacements';
 
 export default function App() {
   return (
@@ -102,6 +102,7 @@ export default function App() {
              <Route path="events" element={<ManageEvents />} />
              <Route path="fees" element={<ManageFees />} />
              <Route path="toppers" element={<ManageToppers />} />
+             <Route path="placements" element={<ManagePlacements />} />
           </Route>
 
           {/* PUBLIC ROUTES (with Navbar/Footer) */}
