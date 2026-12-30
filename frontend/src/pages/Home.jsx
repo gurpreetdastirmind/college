@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import NoticeTicker from '../components/NoticeTicker';
 import HeroSlider from '../components/HeroSlider';
-import AffiliationBadges from '../components/AffiliationBadges';
 import StatsCounter from '../components/StatsCounter';
 import CourseCard from '../components/CourseCard';
 import api from '../services/api';
@@ -33,6 +32,14 @@ const FALLBACK_GALLERY = [
   { id: 'f4', image_url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600', title: 'Campus Life' },
   { id: 'f5', image_url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600', title: 'Campus Life' },
   { id: 'f6', image_url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600', title: 'Campus Life' },
+];
+
+// Verified figures from the college prospectus
+const COLLEGE_GLANCE = [
+  { value: '1968', label: 'Year Established' },
+  { value: '62', label: 'Classrooms' },
+  { value: '300', label: 'Seat Seminar Hall' },
+  { value: '40,000+', label: 'Library Books' },
 ];
 
 export default function Home() {
@@ -116,10 +123,6 @@ export default function Home() {
       <NoticeTicker />
       <HeroSlider />
 
-      <div className="bg-white">
-        <AffiliationBadges />
-      </div>
-
       {/* ================= WELCOME / ABOUT ================= */}
       <section className="py-20 bg-white">
         <div className="container-custom grid md:grid-cols-2 gap-12 items-center">
@@ -129,14 +132,11 @@ export default function Home() {
               Empowering Women Through Quality Education Since 1968
             </h2>
             <p className="text-gray-600 mb-4 leading-relaxed">
-              Master Tara Singh Memorial College for Women, Ludhiana, is a premier institution
-              affiliated to Panjab University, Chandigarh. For nearly five decades, we have been
-              committed to academic excellence, holistic development, and empowering young women
-              to become leaders in every field.
-            </p>
-            <p className="text-gray-600 mb-6 leading-relaxed">
-              Our campus offers state-of-the-art facilities, experienced faculty, and a vibrant
-              learning environment that nurtures intellectual curiosity and social responsibility.
+              Established in 1968, Master Tara Singh Memorial College for Women, Ludhiana, is a
+              multi-faculty postgraduate institution affiliated to Panjab University, Chandigarh.
+              The college offers undergraduate and postgraduate education in arts, commerce,
+              management, information technology and fashion designing, with a commitment to
+              women&rsquo;s empowerment, academic excellence and holistic development.
             </p>
             <Link
               to="/about"
@@ -160,6 +160,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ================= COLLEGE AT A GLANCE (verified figures) ================= */}
+      <section className="py-12 bg-primary">
+        <div className="container-custom">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
+            {COLLEGE_GLANCE.map((s, i) => (
+              <div key={i}>
+                <p className="text-3xl md:text-4xl font-bold mb-1">{s.value}</p>
+                <p className="text-sm text-gray-200">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ================= PRINCIPAL'S MESSAGE ================= */}
       <section className="py-20 bg-gray-50">
         <div className="container-custom">
@@ -167,19 +181,19 @@ export default function Home() {
             <div className="bg-primary p-10 text-white flex flex-col justify-center">
               <img
                 src={principalImg}
-                alt="Dr. Kirandeep Kaur - Principal"
+                alt="Dr. (Mrs.) Kirandeep Kaur - Principal"
                 className="w-32 h-32 rounded-full object-cover mx-auto mb-4 border-4 border-accent shadow-lg"
               />
-              <h3 className="text-xl font-bold text-center">Dr. Kirandeep Kaur</h3>
+              <h3 className="text-xl font-bold text-center">Dr. (Mrs.) Kirandeep Kaur</h3>
               <p className="text-accent text-center text-sm">Principal</p>
             </div>
             <div className="md:col-span-2 p-10">
               <FaQuoteLeft className="text-4xl text-accent mb-4" />
               <p className="text-gray-700 italic mb-4 leading-relaxed">
-                "At MTSM College, we believe that education is the most powerful tool for
+                &ldquo;At MTSM College, we believe that education is the most powerful tool for
                 transforming lives. Our mission is to provide an environment where young women
                 can discover their potential, develop critical thinking, and emerge as confident,
-                compassionate leaders ready to serve society."
+                compassionate leaders ready to serve society.&rdquo;
               </p>
               <Link to="/about/principal-message" className="text-primary font-semibold hover:text-accent inline-flex items-center gap-2">
                 Read Full Message <FaArrowRight className="text-xs" />
@@ -209,7 +223,7 @@ export default function Home() {
               { icon: <FaBook />, title: 'Rich Curriculum', desc: 'Comprehensive UG, PG, and vocational programs aligned with industry needs.' },
               { icon: <FaFlask />, title: 'Modern Labs', desc: 'Well-equipped science, computer, and language labs for hands-on learning.' },
               { icon: <FaLaptop />, title: 'Smart Classrooms', desc: 'ICT-enabled classrooms with audio-visual aids for interactive learning.' },
-              { icon: <FaUniversity />, title: 'Digital Library', desc: '10,000+ books, journals, and e-resources for academic enrichment.' },
+              { icon: <FaUniversity />, title: 'Digital Library', desc: '40,000+ library books and e-resources for academic enrichment.' },
               { icon: <FaFutbol />, title: 'Sports & Culture', desc: 'Excellent sports facilities and vibrant cultural activities year-round.' },
             ].map((item, i) => (
               <div key={i} className="bg-gray-50 p-6 rounded-xl border border-gray-100 hover:shadow-lg hover:border-accent transition-all">
@@ -391,14 +405,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= PLACEMENTS / RECRUITERS ================= */}
+      {/* ================= PAST STUDENT PLACEMENTS ================= */}
       <section className="py-20 bg-gray-50">
         <div className="container-custom">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Recruiters</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Past Student Placements</h2>
             <div className="w-20 h-1 bg-accent mx-auto mb-4 rounded-full"></div>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Top companies trust our graduates — 95% placement rate year after year
+              Historical placement records. Employer names are shown for information only and do
+              not imply a current corporate partnership.
             </p>
           </div>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-6 items-center">

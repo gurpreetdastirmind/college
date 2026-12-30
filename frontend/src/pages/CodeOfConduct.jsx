@@ -32,17 +32,36 @@ export default function CodeOfConduct() {
     },
   ];
 
+  // Verified student rules from the prospectus — kept separate from staff rules.
   const collegeRules = [
-    'Any student found guilty of ragging would be suspended from the college.',
-    'As the college authorities issue identity card at the commencement of the session, every student is required to carry her respective identity card during her stay in college campus.',
-    'Leave for absence from the college should be applied personally by a student on the prescribed form available in the college office. In case of illness the application should be supported by medical certificate. Absentees shall be reported daily.',
-    'Students can change their subject within 15 days from the commencement of classes on the Prescribed performa available from the office.',
-    'A student who loses, defaces or damages college library books shall have to pay the full cost.',
-    'Every student must attend 75% of lectures delivered both in theory and practicals. Otherwise she will be detained from appearing in the university examinations.',
-    'No student will be allowed to leave the college before the 7th period without the permission of Principal/Tutor.',
-    'In case of change Address/Tel. No., students should inform the college office immediately.',
-    'Use of mobile phones are strictly prohibited in college campus and shall be confiscated from students.',
-    'Students are not allowed to bring any valuable article to the college campus.',
+    'Carry your college identity card on campus.',
+    'Ragging is prohibited; students found guilty may be suspended.',
+    'Maintain at least 75% attendance in theory and practical lectures to be eligible for university examinations.',
+    'Apply personally for leave on the prescribed form; support illness-related leave with a medical certificate.',
+    'Subject changes are permitted within 15 days of the commencement of classes on the prescribed form.',
+    'Do not leave before the seventh period without permission of the Principal/Tutor.',
+    'Report any change of address or telephone number immediately to the office.',
+    'Mobile phones are prohibited on campus.',
+    'Students should not bring valuable articles; lost or damaged library books must be paid for.',
+  ];
+
+  const faqs = [
+    {
+      q: 'Which university is the college affiliated with?',
+      a: 'Panjab University, Chandigarh.',
+    },
+    {
+      q: 'What attendance is required for exams?',
+      a: 'At least 75% of theory and practical lectures, according to the college prospectus.',
+    },
+    {
+      q: 'How can I apply for admission?',
+      a: 'Visit the Punjab Admission Portal for current instructions or contact the college office. See Fix 12 for the complete document checklist.',
+    },
+    {
+      q: 'Where can I check university results?',
+      a: 'Use the Panjab University examination results portal.',
+    },
   ];
 
   return (
@@ -66,9 +85,9 @@ export default function CodeOfConduct() {
           </div>
         ))}
 
-        {/* College Rules from Prospectus */}
+        {/* Student Rules from Prospectus */}
         <div className="bg-white p-6 rounded-lg shadow border-t-4 border-accent">
-          <h2 className="text-2xl font-bold text-primary mb-3">College Rules</h2>
+          <h2 className="text-2xl font-bold text-primary mb-3">College Rules (Students)</h2>
           <p className="text-gray-700 mb-4 italic">
             As said by scholars and achievers that discipline is the key to success. Here in Master Tara Singh Memorial
             College for Women we also feel the same. Following are some rules which each and every student has to adhere:
@@ -78,6 +97,23 @@ export default function CodeOfConduct() {
               <li key={i}>{r}</li>
             ))}
           </ul>
+          <p className="text-sm text-gray-500 mt-4">
+            These are student rules from the college prospectus. Staff rules are separate and are governed by the
+            college&rsquo;s approved policy — contact the college office for the current staff code.
+          </p>
+        </div>
+
+        {/* Verified FAQs */}
+        <div className="bg-blue-50 border-l-4 border-primary p-6 rounded">
+          <h2 className="text-2xl font-bold text-primary mb-4">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            {faqs.map((f, i) => (
+              <div key={i}>
+                <h3 className="font-bold text-primary">{f.q}</h3>
+                <p className="text-gray-700 leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

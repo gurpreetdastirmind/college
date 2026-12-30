@@ -50,6 +50,7 @@ import ManageAcademics from './pages/admin/ManageAcademics';
 import ManageCommittee from './pages/admin/ManageCommittee';
 import Prospectus from './pages/Prospectus';
 import Toppers from './pages/Toppers';
+import Fees from './pages/Fees';
 
 // Admin
 import AdminLayout from './pages/admin/AdminLayout';
@@ -130,6 +131,7 @@ export default function App() {
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/privacy" element={<Privacy />} />
                     <Route path="/terms" element={<Terms />} />
+                    <Route path="/fees" element={<Fees />} />
 
                     <Route path="/academics/programmes" element={<ProgrammesOffered />} />
                     <Route path="/academics/outcomes/:stream" element={<ProgrammeOutcomes />} />

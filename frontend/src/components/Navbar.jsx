@@ -59,7 +59,7 @@ export default function Navbar() {
     { to: '/about/contacts', label: 'Contacts' },
   ];
 
-  // ACADEMICS dropdown — with Scholarship submenu added
+  // ACADEMICS dropdown — with Scholarship submenu + Fee Structure
   const academicsLinks = [
     { to: '/courses', label: 'Programmes Offered' },
     { to: '/faculty', label: 'Faculty' },
@@ -67,6 +67,7 @@ export default function Navbar() {
     { to: '/academics/time-table', label: 'Time Table' },
     { to: 'https://puchd.ac.in/syllabus.php', label: 'Syllabus' },
     { to: '/academics/prospectus', label: 'Prospectus' },
+    { to: '/fees', label: 'Fee Structure' },
     {
       label: 'Scholarships',
       children: [
@@ -138,6 +139,7 @@ export default function Navbar() {
             <span className="flex items-center gap-2"><FaEnvelope /> mtsmcldh@gmail.com</span>
           </div>
           <div className="flex gap-4 sm:gap-5">
+            <Link to="/fees" className="hover:text-accent transition font-semibold">Fee Structure</Link>
             <Link to="/scholarships" className="hover:text-accent transition font-semibold">Scholarships</Link>
             <Link to="/downloads" className="hover:text-accent transition">Downloads</Link>
             <Link to="/academics/prospectus" className="hover:text-accent transition">Prospectus</Link>

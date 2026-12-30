@@ -21,7 +21,7 @@ export default function PrincipalMessage() {
               <div className="w-40 h-40 rounded-full bg-white/20 border-4 border-white/40 flex items-center justify-center mb-4 overflow-hidden">
                 <img
                   src={principalImg}
-                  alt="Dr. Kirandeep Kaur — Principal"
+                  alt="Dr. (Mrs.) Kirandeep Kaur — Principal"
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     // Fallback to icon if the image fails to load
@@ -34,7 +34,9 @@ export default function PrincipalMessage() {
                 </div>
               </div>
 
-              <h3 className="text-xl font-bold text-center">Dr. Kirandeep Kaur</h3>
+              <h3 className="text-xl font-bold text-center">
+                Dr. (Mrs.) Kirandeep Kaur
+              </h3>
               <p className="text-accent text-sm font-semibold mt-1">Principal</p>
               <p className="text-xs text-gray-200 mt-1 text-center">
                 M.Ed, Ph.D. (Education)
@@ -62,47 +64,37 @@ export default function PrincipalMessage() {
 
               <div className="space-y-4 text-gray-700 leading-relaxed">
                 <p>
-                  It gives me immense pleasure to welcome you to{' '}
-                  <strong>Master Tara Singh Memorial College for Women, Ludhiana</strong> — an
-                  institution committed to empowering young women through quality education,
-                  moral values, and holistic development.
+                  Education is at the heart of every society. It enables us to
+                  learn, develop our abilities, build character and become
+                  self-sufficient. Master Tara Singh Memorial College for Women
+                  has been imparting quality education, enriched with hands-on
+                  experience, in the streams of Arts, Commerce and Information
+                  Technology.
                 </p>
 
                 <p>
-                  Since our establishment, we have strived to create an environment where
-                  every student is encouraged to discover her potential, sharpen her
-                  intellect, and develop the confidence to face the challenges of the
-                  modern world. Our dedicated faculty, modern infrastructure, and
-                  student-centric approach ensure that learning here goes beyond textbooks.
+                  Youth is a time of discovery and dreams. Our college provides a
+                  space for students to express their creativity and pursue a
+                  variety of traditional, innovative and add-on courses. The
+                  efforts of our management committee and teaching staff have
+                  created a conducive learning environment, and we remain
+                  committed to excellence in girls&rsquo; education.
                 </p>
 
                 <p>
-                  We believe that education is not merely about acquiring degrees — it is
-                  about building character, fostering critical thinking, and nurturing
-                  socially responsible citizens. At MTSM College, we are proud to uphold
-                  the rich cultural heritage of Punjab while embracing innovation and
-                  global standards of higher education.
-                </p>
-
-                <p>
-                  Our college is affiliated with Panjab University,Chandigarh, recognized
-                  under UGC 2(f) & 12(B), and approved by NCTE for the B.Ed program. We
-                  offer a wide range of undergraduate and postgraduate programs designed
-                  to meet the aspirations of today's students and the demands of the
-                  industry.
-                </p>
-
-                <p>
-                  I invite all aspiring students to become a part of our vibrant academic
-                  community. Together, let us build a future where education becomes the
-                  most powerful tool for women's empowerment and social transformation.
+                  On behalf of the entire MTSM fraternity, I welcome you to this
+                  institution of learning. I encourage you to be disciplined,
+                  work hard towards your goals and contribute positively to the
+                  academic atmosphere. Together, let us continue to provide a
+                  platform for holistic education and help young learners make
+                  meaningful contributions to nation building.
                 </p>
 
                 <p className="font-semibold text-primary pt-2">
-                  With warm regards,
+                  With best wishes,
                 </p>
                 <p className="font-bold text-primary">
-                  Dr. Kirandeep Kaur<br />
+                  Dr. (Mrs.) Kirandeep Kaur<br />
                   <span className="text-sm font-normal text-gray-600">
                     Principal, Master Tara Singh Memorial College for Women, Ludhiana
                   </span>

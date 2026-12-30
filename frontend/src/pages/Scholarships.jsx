@@ -68,8 +68,54 @@ export default function Scholarships() {
           <ul className="list-disc pl-5 space-y-2 text-gray-700">
             <li>Nehru Sidhant Kender Trust</li>
             <li>Senior Citizen Conclave Scholarship scheme</li>
-            <li>Naver Give Up Welfare Society</li>
+            <li>
+              Never Give Up Welfare Society{' '}
+              <span className="text-sm text-gray-500">
+                (printed as &ldquo;Naver Give Up&rdquo; in the prospectus)
+              </span>
+            </li>
           </ul>
+        </div>
+
+        {/* Guidance / disclaimer */}
+        <div className="bg-blue-50 border-l-4 border-primary p-6 rounded">
+          <h2 className="text-xl font-bold text-primary mb-3">Eligibility &amp; How to Apply</h2>
+          <p className="text-gray-700 leading-relaxed mb-3">
+            For eligibility, current income criteria, dates and instructions, consult the official{' '}
+            <a
+              href="https://scholarships.gov.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold underline"
+            >
+              Dr. Ambedkar Scholarship Portal
+            </a>{' '}
+            and the college office. Scholarship assistance is subject to the scheme&rsquo;s prevailing rules and approval.
+          </p>
+          <p className="text-sm text-gray-600">
+            Note: The income limits quoted above are as printed in the college prospectus; always confirm the current
+            criteria on the official portal.
+          </p>
+        </div>
+
+        {/* Student Welfare */}
+        <div className="bg-white p-6 rounded-lg shadow">
+          <h2 className="text-2xl font-bold text-primary mb-3">Student Welfare</h2>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            The college provides book bank assistance, scholarships and financial assistance for eligible students,
+            placement assistance, guidance for competitive examinations, remedial classes for slow learners, support for
+            advanced learners and counselling. The Grievance Redressal Cell supports students facing concerns.
+          </p>
+          <div className="bg-gray-50 border border-gray-200 rounded p-4">
+            <h3 className="font-bold text-primary mb-2">
+              Stipends and Scholarships In-charges (2026–27)
+            </h3>
+            <ul className="list-disc pl-5 space-y-1 text-gray-700">
+              <li>Dr. Sumedha Gupta</li>
+              <li>Dr. Manjeet Kaur</li>
+              <li>Mr. Karun Madan</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
