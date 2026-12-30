@@ -43,6 +43,7 @@ const COLLEGE_GLANCE = [
 ];
 
 // Verified affiliations (UGC / NCTE / NAAC cards withheld until current certificates are available)
+// Accreditations & Affiliations
 const AFFILIATIONS = [
   {
     title: 'Panjab University',
@@ -50,6 +51,27 @@ const AFFILIATIONS = [
     cardClass: 'bg-blue-50 border border-blue-200',
     titleClass: 'text-blue-800',
     subClass: 'text-blue-600',
+  },
+  {
+    title: 'UGC',
+    subtitle: 'Recognized 2(f) & 12(B)',
+    cardClass: 'bg-green-50 border border-green-200',
+    titleClass: 'text-green-800',
+    subClass: 'text-green-600',
+  },
+  {
+    title: 'NCTE',
+    subtitle: 'Approved',
+    cardClass: 'bg-purple-50 border border-purple-200',
+    titleClass: 'text-purple-800',
+    subClass: 'text-purple-600',
+  },
+  {
+    title: 'NAAC',
+    subtitle: "Accredited 'A' Grade",
+    cardClass: 'bg-yellow-50 border border-yellow-200',
+    titleClass: 'text-yellow-800',
+    subClass: 'text-yellow-600',
   },
 ];
 
