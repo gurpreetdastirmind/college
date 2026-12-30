@@ -13,18 +13,6 @@ export default function NoticeCard({ notice }) {
           </span>
         )}
       </div>
-      <h3 className="text-lg font-bold text-primary mb-2">{notice.title}</h3>
-      {notice.description && (
-        <p className="text-sm text-gray-600 mb-3">{notice.description}</p>
-      )}
-      {notice.pdf_url && (
-        <a
-          href={notice.pdf_url}
-          className="inline-flex items-center gap-2 text-red-600 text-sm font-semibold hover:underline"
-        >
-          <FaFilePdf /> Download Circular
-        </a>
-      )}
     </div>
   );
 }
