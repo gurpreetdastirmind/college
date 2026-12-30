@@ -112,32 +112,53 @@ export default function Placements() {
         </div>
 
         {/* Past Student Placements — from backend */}
+                {/* Past Student Placements — from backend (vertical card style) */}
         <div>
           <h2 className="text-2xl font-bold text-primary mb-2 text-center">Past Student Placements</h2>
-          <p className="text-sm text-gray-500 text-center mb-6">
+          <p className="text-sm text-gray-500 text-center mb-8">
             Historical placement records. Employer names are shown for information only and do not imply a current corporate partnership.
           </p>
 
           {placements.length === 0 ? (
             <p className="text-center text-gray-500">No placement records yet.</p>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {placements.map((p) => (
-                <div key={p.id} className="bg-white p-5 rounded-lg shadow flex gap-4">
-                  {p.photo && (
-                    <img
-                      src={resolveImg(p.photo)}
-                      alt={p.student_name}
-                      className="w-20 h-24 object-cover rounded-lg flex-shrink-0"
-                    />
+                <div
+                  key={p.id}
+                  className="bg-white rounded-xl shadow-md hover:shadow-xl transition overflow-hidden flex flex-col"
+                >
+                  {p.photo ? (
+                    <div className="w-full aspect-[4/5] bg-gray-100 overflow-hidden">
+                      <img
+                        src={resolveImg(p.photo)}
+                        alt={p.student_name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full aspect-[4/5] bg-gray-100 flex items-center justify-center text-gray-400 text-sm">
+                      No Photo
+                    </div>
                   )}
-                  <div>
-                    <h4 className="font-bold text-primary">{p.student_name}</h4>
-                    {p.role && <p className="text-sm text-gray-700 mt-1">{p.role}</p>}
-                    {p.company && <p className="text-sm text-gray-700">{p.company}</p>}
-                    {p.course && <p className="text-xs text-gray-500 mt-1">{p.course}</p>}
-                    {p.package && <p className="text-xs text-accent font-semibold mt-0.5">{p.package}</p>}
-                    {p.quote && <p className="text-xs text-gray-500 italic mt-1">"{p.quote}"</p>}
+
+                  <div className="p-4 text-center">
+                    <h4 className="font-bold text-primary text-lg">{p.student_name}</h4>
+                    {p.role && (
+                      <p className="text-sm text-accent font-semibold mt-1">{p.role}</p>
+                    )}
+                    {p.company && (
+                      <p className="text-xs text-gray-600 mt-0.5">{p.company}</p>
+                    )}
+                    {p.course && (
+                      <p className="text-xs text-gray-500 mt-0.5">{p.course}</p>
+                    )}
+                    {p.package && (
+                      <p className="text-xs text-accent font-semibold mt-0.5">{p.package}</p>
+                    )}
+                    {p.quote && (
+                      <p className="text-xs text-gray-500 italic mt-1">"{p.quote}"</p>
+                    )}
                   </div>
                 </div>
               ))}
