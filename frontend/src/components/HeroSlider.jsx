@@ -6,8 +6,8 @@ import api from '../services/api';
 // Fallback slides — shown while loading or if API returns nothing
 const FALLBACK_SLIDES = [
   {
-    title: 'Welcome to Punjab College',
-    subtitle: 'Empowering Education in Punjab Since 1995',
+    title: 'Welcome to Master Tara Singh Memorial College for Women',
+    subtitle: 'Empowering Education in Punjab Since 1968',
     cta_label: 'Apply Online Now',
     cta_link: '/admissions/apply',
     cta2_label: 'Download Prospectus',
